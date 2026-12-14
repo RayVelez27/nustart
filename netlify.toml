@@ -4,6 +4,10 @@
   command = ""
 
 # Netlify asset processing is deprecated; files here are already optimized.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [build.processing]
   skip_processing = true
 
