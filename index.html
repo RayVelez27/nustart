@@ -1832,6 +1832,57 @@ dialog .carta.foto{width:min(72vw,43vh);margin:auto}
 @keyframes solarFlare{0%,100%{opacity:.2;transform:scaleX(.42)}50%{opacity:1;transform:scaleX(1.08)}}
 @keyframes rimSweep{0%,12%{mask-position:30% 0;opacity:0}45%,55%{opacity:.96}88%,100%{mask-position:70% 0;opacity:0}}
 .ns-horizon.rest::before,.ns-horizon.rest i,.ns-horizon.rest b{animation-play-state:paused}
+
+/* ---- intake dropdowns: custom listbox over the native select ---- */
+.ns-select{position:relative;min-width:0}
+.intake > div{min-width:0}
+.ns-trigger{min-width:0}
+.ns-select select{position:absolute!important;inset:auto auto 0 0!important;width:1px!important;height:1px!important;
+	padding:0!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.ns-trigger{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 14px 0 16px;border-radius:14px;
+	background:var(--ink-950);border:1px solid var(--line-strong);color:#fff;font:15px var(--sans);letter-spacing:-.005em;
+	text-align:left;cursor:pointer;transition:border-color .18s,box-shadow .18s,background-color .18s}
+.ns-trigger:hover{border-color:rgba(255,255,255,.28);background:#0e0f10}
+.ns-trigger:focus-visible{outline:none;border-color:var(--signal-500);box-shadow:0 0 0 3px rgba(92,225,21,.18)}
+.ns-trigger[aria-expanded="true"]{border-color:var(--signal-500);box-shadow:0 0 0 3px rgba(92,225,21,.18)}
+.ns-trigger[aria-invalid="true"]{border-color:#ff4d4f}
+.ns-trigger .ns-valor{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ns-trigger .ns-chev{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;
+	background:rgba(255,255,255,.04);border:1px solid var(--line);transition:transform .2s,border-color .2s,background-color .2s}
+.ns-trigger .ns-chev svg{width:10px;height:10px;fill:none;stroke:var(--signal-500);stroke-width:1.6;stroke-linecap:square}
+.ns-trigger[aria-expanded="true"] .ns-chev{transform:rotate(180deg);border-color:rgba(92,225,21,.35);background:rgba(92,225,21,.08)}
+
+.ns-lista{position:fixed;z-index:1000;margin:0;padding:6px;list-style:none;max-height:min(360px,calc(100vh - 32px));overflow-y:auto;
+	background:var(--ink-900);border:1px solid var(--line-strong);border-radius:14px;
+	box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 28px 60px -18px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4);
+	opacity:0;transform:translateY(-4px);transform-origin:top;pointer-events:none;transition:opacity .14s ease,transform .14s ease;overscroll-behavior:contain}
+.ns-lista::-webkit-scrollbar{width:10px}
+.ns-lista::-webkit-scrollbar-track{background:transparent;margin:8px}
+.ns-lista::-webkit-scrollbar-thumb{background:var(--ink-700);border-radius:10px;border:3px solid var(--ink-900)}
+.ns-lista::-webkit-scrollbar-thumb:hover{background:var(--ink-600)}
+.ns-lista::-webkit-scrollbar-button{display:none}
+@supports not selector(::-webkit-scrollbar){.ns-lista{scrollbar-width:thin;scrollbar-color:var(--ink-700) transparent}}
+.ns-lista.arriba{transform:translateY(4px);transform-origin:bottom}
+.ns-lista.abierta{opacity:1;transform:none;pointer-events:auto}
+.ns-lista:focus{outline:none}
+.ns-lista .ns-cabeza{display:flex;align-items:center;gap:10px;padding:8px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);
+	font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)}
+.ns-lista .ns-cabeza::before{content:"";width:6px;height:6px;background:var(--signal-500);box-shadow:0 0 8px rgba(92,225,21,.6)}
+.ns-lista .ns-cabeza b{margin-left:auto;font-weight:400;color:var(--ink-500)}
+.ns-opcion{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:9px;cursor:pointer;
+	font:15px/1.3 var(--sans);letter-spacing:-.005em;color:var(--ink-200);transition:background-color .12s,color .12s}
+.ns-opcion .ns-num{flex:none;width:20px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-500);transition:color .12s}
+.ns-opcion .ns-txt{flex:1;min-width:0}
+.ns-opcion .ns-marca{flex:none;width:8px;height:8px;background:var(--signal-500);box-shadow:0 0 10px rgba(92,225,21,.7);opacity:0;transform:scale(.4);transition:opacity .15s,transform .15s}
+.ns-opcion.activa{background:rgba(255,255,255,.05);color:#fff}
+.ns-opcion.activa .ns-num{color:var(--ink-300)}
+.ns-opcion[aria-selected="true"]{color:#fff;background:rgba(92,225,21,.08)}
+.ns-opcion[aria-selected="true"].activa{background:rgba(92,225,21,.13)}
+.ns-opcion[aria-selected="true"] .ns-num{color:var(--signal-500)}
+.ns-opcion[aria-selected="true"] .ns-marca{opacity:1;transform:none}
+.ns-opcion.extra .ns-txt::after{content:"From cards";margin-left:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+	text-transform:uppercase;color:var(--signal-500);border:1px solid rgba(92,225,21,.3);padding:2px 6px;border-radius:5px;vertical-align:2px}
+@media (prefers-reduced-motion:reduce){.ns-lista,.ns-trigger,.ns-trigger .ns-chev,.ns-opcion,.ns-opcion .ns-marca{transition:none}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2447,6 +2498,178 @@ dialog .carta.foto{width:min(72vw,43vh);margin:auto}
 			aviso.style.display = 'block';
 			window.location.href = 'mailto:hello@nustart.ai?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
 		}).then(function(){ boton.disabled = false; boton.removeAttribute('aria-busy'); });
+	});
+})();
+</script>
+<script>
+/* intake dropdowns: a styled listbox in front of each native <select>.
+   The select stays in the form (Netlify reads it); this UI only drives its value. */
+(function(){
+	var form = document.getElementById('formulario');
+	if(!form) return;
+	var proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+	var protoIdx = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'selectedIndex');
+	var cuenta = 0;
+
+	form.querySelectorAll('select').forEach(function(sel){
+		var id = sel.id || ('nsSel' + (++cuenta));
+		var etiqueta = form.querySelector('label[for="' + id + '"]');
+		var nombre = etiqueta ? etiqueta.textContent.trim() : '';
+		var originales = [].map.call(sel.options, function(o){ return o.value; });
+
+		var caja = document.createElement('div');
+		caja.className = 'ns-select';
+		sel.parentNode.insertBefore(caja, sel);
+		caja.appendChild(sel);
+		sel.tabIndex = -1;
+		sel.setAttribute('aria-hidden', 'true');
+
+		var boton = document.createElement('button');
+		boton.type = 'button';
+		boton.className = 'ns-trigger';
+		boton.id = id + 'Btn';
+		boton.setAttribute('aria-haspopup', 'listbox');
+		boton.setAttribute('aria-expanded', 'false');
+		boton.innerHTML = '<span class="ns-valor"></span><span class="ns-chev" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></svg></span>';
+		caja.insertBefore(boton, sel);
+		if(etiqueta){ etiqueta.htmlFor = boton.id; etiqueta.id = etiqueta.id || (id + 'Lbl'); boton.setAttribute('aria-labelledby', etiqueta.id + ' ' + boton.id); }
+		var valor = boton.querySelector('.ns-valor');
+
+		var lista = document.createElement('ul');
+		lista.className = 'ns-lista';
+		lista.id = id + 'Lista';
+		lista.setAttribute('role', 'listbox');
+		lista.tabIndex = -1;
+		if(etiqueta) lista.setAttribute('aria-labelledby', etiqueta.id);
+		boton.setAttribute('aria-controls', lista.id);
+		document.body.appendChild(lista);
+
+		var activa = -1, abierta = false, buscar = '', buscarT;
+
+		function sync(){
+			var o = sel.options[sel.selectedIndex];
+			valor.textContent = o ? o.text : '';
+		}
+		/* keep the trigger in step when other scripts set the value, add options, or the form resets */
+		Object.defineProperty(sel, 'value', { configurable:true, get:function(){ return proto.get.call(sel); }, set:function(v){ proto.set.call(sel, v); sync(); } });
+		Object.defineProperty(sel, 'selectedIndex', { configurable:true, get:function(){ return protoIdx.get.call(sel); }, set:function(v){ protoIdx.set.call(sel, v); sync(); } });
+		new MutationObserver(sync).observe(sel, { childList:true, subtree:true, attributes:true });
+		sel.addEventListener('change', sync);
+		form.addEventListener('reset', function(){ setTimeout(sync, 0); });
+
+		function construir(){
+			lista.innerHTML = '';
+			var cab = document.createElement('li');
+			cab.className = 'ns-cabeza';
+			cab.setAttribute('role', 'presentation');
+			cab.innerHTML = '<span></span><b></b>';
+			cab.firstChild.textContent = nombre;
+			cab.lastChild.textContent = String(sel.options.length).padStart(2, '0') + ' options';
+			lista.appendChild(cab);
+			[].forEach.call(sel.options, function(o, i){
+				var li = document.createElement('li');
+				li.className = 'ns-opcion' + (originales.indexOf(o.value) < 0 ? ' extra' : '');
+				li.id = lista.id + '-' + i;
+				li.setAttribute('role', 'option');
+				li.setAttribute('aria-selected', i === sel.selectedIndex ? 'true' : 'false');
+				li.innerHTML = '<span class="ns-num" aria-hidden="true"></span><span class="ns-txt"></span><span class="ns-marca" aria-hidden="true"></span>';
+				li.firstChild.textContent = String(i + 1).padStart(2, '0');
+				li.children[1].textContent = o.text;
+				li.addEventListener('mousemove', function(){ if(activa !== i) marcar(i, false); });
+				li.addEventListener('click', function(){ elegir(i); });
+				lista.appendChild(li);
+			});
+		}
+		function opciones(){ return lista.querySelectorAll('.ns-opcion'); }
+		function marcar(i, desplazar){
+			var ops = opciones();
+			if(!ops.length) return;
+			activa = Math.max(0, Math.min(ops.length - 1, i));
+			ops.forEach(function(li, k){ li.classList.toggle('activa', k === activa); });
+			lista.setAttribute('aria-activedescendant', ops[activa].id);
+			if(desplazar) ops[activa].scrollIntoView({ block:'nearest' });
+		}
+		function colocar(){
+			var r = boton.getBoundingClientRect();
+			if(r.bottom < 0 || r.top > innerHeight){ cerrar(false); return; }
+			lista.style.left = r.left + 'px';
+			lista.style.width = r.width + 'px';
+			lista.style.maxHeight = '';
+			var alto = lista.offsetHeight, abajo = innerHeight - r.bottom - 12, encima = r.top - 12;
+			var subir = alto > abajo && encima > abajo;
+			lista.classList.toggle('arriba', subir);
+			if(subir){ lista.style.top = ''; lista.style.bottom = (innerHeight - r.top + 6) + 'px'; lista.style.maxHeight = Math.min(360, encima) + 'px'; }
+			else { lista.style.bottom = ''; lista.style.top = (r.bottom + 6) + 'px'; lista.style.maxHeight = Math.min(360, abajo) + 'px'; }
+		}
+		function abrir(){
+			if(abierta) return;
+			abierta = true;
+			construir();
+			colocar();
+			lista.classList.add('abierta');
+			boton.setAttribute('aria-expanded', 'true');
+			marcar(sel.selectedIndex, true);
+			lista.focus({ preventScroll:true });
+			addEventListener('scroll', colocar, true);
+			addEventListener('resize', colocar);
+			document.addEventListener('pointerdown', fuera, true);
+		}
+		function cerrar(enfocar){
+			if(!abierta) return;
+			abierta = false;
+			lista.classList.remove('abierta');
+			boton.setAttribute('aria-expanded', 'false');
+			lista.removeAttribute('aria-activedescendant');
+			removeEventListener('scroll', colocar, true);
+			removeEventListener('resize', colocar);
+			document.removeEventListener('pointerdown', fuera, true);
+			if(enfocar !== false) boton.focus({ preventScroll:true });
+		}
+		function elegir(i){
+			if(i !== sel.selectedIndex){
+				sel.selectedIndex = i;
+				sel.dispatchEvent(new Event('change', { bubbles:true }));
+			}
+			cerrar();
+		}
+		function fuera(e){ if(!lista.contains(e.target) && !boton.contains(e.target)) cerrar(false); }
+		function teclear(ch){
+			clearTimeout(buscarT);
+			buscar += ch.toLowerCase();
+			buscarT = setTimeout(function(){ buscar = ''; }, 600);
+			var ops = [].slice.call(sel.options), n = ops.length, desde = abierta ? activa : sel.selectedIndex;
+			for(var k = 1; k <= n; k++){
+				var j = (desde + (buscar.length > 1 ? k - 1 : k)) % n;
+				if(ops[j].text.toLowerCase().indexOf(buscar) === 0){ return j; }
+			}
+			return -1;
+		}
+
+		boton.addEventListener('click', function(){ abierta ? cerrar() : abrir(); });
+		boton.addEventListener('keydown', function(e){
+			if(['ArrowDown','ArrowUp','Enter',' '].indexOf(e.key) > -1){ e.preventDefault(); abrir(); if(e.key === 'ArrowUp') marcar(activa - 1, true); }
+			else if(e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey){
+				var j = teclear(e.key);
+				if(j > -1 && j !== sel.selectedIndex){ sel.selectedIndex = j; sel.dispatchEvent(new Event('change', { bubbles:true })); }
+			}
+		});
+		lista.addEventListener('keydown', function(e){
+			var n = opciones().length;
+			switch(e.key){
+				case 'ArrowDown': e.preventDefault(); marcar(activa + 1, true); break;
+				case 'ArrowUp': e.preventDefault(); marcar(activa - 1, true); break;
+				case 'Home': case 'PageUp': e.preventDefault(); marcar(0, true); break;
+				case 'End': case 'PageDown': e.preventDefault(); marcar(n - 1, true); break;
+				case 'Enter': case ' ': e.preventDefault(); elegir(activa); break;
+				case 'Escape': e.preventDefault(); cerrar(); break;
+				case 'Tab': elegir(activa); break;
+				default:
+					if(e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey){ var j = teclear(e.key); if(j > -1) marcar(j, true); }
+			}
+		});
+		lista.addEventListener('blur', function(){ setTimeout(function(){ if(abierta && !lista.contains(document.activeElement) && document.activeElement !== boton) cerrar(false); }, 0); });
+
+		sync();
 	});
 })();
 </script>
