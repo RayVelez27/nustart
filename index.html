@@ -1883,7 +1883,48 @@ dialog .carta.foto{width:min(72vw,43vh);margin:auto}
 .ns-opcion.extra .ns-txt::after{content:"From cards";margin-left:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;
 	text-transform:uppercase;color:var(--signal-500);border:1px solid rgba(92,225,21,.3);padding:2px 6px;border-radius:5px;vertical-align:2px}
 @media (prefers-reduced-motion:reduce){.ns-lista,.ns-trigger,.ns-trigger .ns-chev,.ns-opcion,.ns-opcion .ns-marca{transition:none}}
-</style></head>
+</style><style>
+#proyectos{position:relative;padding:clamp(68px,8vw,148px) var(--g);background:#0c0e0d;border-block:1px solid #ffffff17;color:#fafbf6;overflow:hidden}
+.proj-wrap{max-width:1390px;margin:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.proj-badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;padding:7px 8px 7px 13px;border-radius:999px;border:1px solid #5ce11559;background:linear-gradient(180deg,#5ce1151f,#5ce1150a);box-shadow:inset 0 1px 0 #ffffff14,0 0 24px -8px #5ce11566;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#d9ffc4;white-space:nowrap}
+.proj-badge i{position:relative;width:7px;height:7px;border-radius:50%;background:#5ce115;box-shadow:0 0 8px #5ce115}
+.proj-badge i:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #5ce115;animation:projPing 2.2s cubic-bezier(0,0,.2,1) infinite}
+.proj-badge b{font-weight:400;color:#0c0e0d;background:#a1ff76;border-radius:999px;padding:2px 8px;letter-spacing:.08em}
+@keyframes projPing{0%{transform:scale(.6);opacity:.9}80%,100%{transform:scale(1.9);opacity:0}}
+#proyectos h2{font-family:"nustart display",inter,sans-serif!important;font-weight:400!important;font-synthesis:none;letter-spacing:0!important;text-transform:none;font-size:clamp(25px,3.3vw,55px);line-height:1.12;max-width:15em;margin:0;padding-bottom:.3em;color:#fafbf6}
+#proyectos .proj-copy>p{font:400 clamp(16px,1.25vw,20px)/1.55 inter,sans-serif;letter-spacing:-.015em;color:#dee1dc;margin:0;max-width:46ch;text-wrap:pretty}
+.proj-meta{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:28px 0 0;font:400 14px/1.5 inter,sans-serif}
+.proj-meta dt,.proj-stats dd,.proj-live{font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.proj-meta dt{color:#7d847c;padding-top:3px}
+.proj-meta dd{margin:0;color:#cfd3cd}
+.proj-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0 0;border-top:1px solid #ffffff29}
+.proj-stats div{padding:16px 14px 0 0}
+.proj-stats dt{font-family:"nustart display",inter,sans-serif;font-size:clamp(22px,2vw,32px);line-height:1}
+.proj-stats dd{margin:7px 0 0;color:#adb3ac}
+.proj-side{display:grid;gap:22px}
+.proj-browser{border-radius:16px;border:1px solid #ffffff22;background:#0a0b0a;box-shadow:0 40px 90px -30px #000,0 0 120px -40px #5ce11555;overflow:hidden;transform:perspective(1600px) rotateY(-7deg) rotateX(2deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proj-browser:hover{transform:none}
+.proj-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid #ffffff14;background:#121412}
+.proj-bar i{width:10px;height:10px;border-radius:50%;background:#ffffff22}
+.proj-bar span{margin-left:12px;flex:1;max-width:300px;font:11px var(--mono);color:#adb3ac;background:#ffffff0d;border-radius:6px;padding:4px 10px}
+.proj-view{height:clamp(300px,32vw,480px);overflow:hidden;position:relative}
+.proj-view:after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,#0a0b0a);pointer-events:none}
+.proj-feed,.proj-dup{display:grid;gap:10px}
+.proj-feed{padding:10px;animation:projFeed 42s linear infinite}
+.proj-browser:hover .proj-feed{animation-play-state:paused}
+.proj-feed figure{margin:0;border-radius:8px;overflow:hidden;aspect-ratio:2/1;background:#151715}
+.proj-feed img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes projFeed{to{transform:translateY(calc(-50% - 5px))}}
+.proj-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.proj-live{display:inline-flex;align-items:center;gap:9px;color:#adb3ac}
+.proj-live i{width:6px;height:6px;border-radius:50%;background:#5ce115;box-shadow:0 0 8px #5ce115}
+.proj-cta a{display:inline-flex;align-items:center;gap:10px;background:#5ce115;color:#071003;text-decoration:none;font:700 14px inter,sans-serif;padding:13px 20px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+.proj-cta a:hover{transform:translateY(-2px);box-shadow:0 10px 30px #5ce11540}
+.proj-cta a:focus-visible{outline:2px solid #a1ff76;outline-offset:3px}
+@media(max-width:900px){.proj-wrap{grid-template-columns:1fr;max-width:620px}.proj-browser{transform:none}.proj-stats{grid-template-columns:repeat(2,1fr);row-gap:16px}}
+@media(prefers-reduced-motion:reduce){.proj-feed{animation:none}.proj-badge i:after{animation:none;opacity:0}.proj-browser{transform:none}}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 	<defs>
@@ -1903,6 +1944,7 @@ dialog .carta.foto{width:min(72vw,43vh);margin:auto}
 		<ul>
 			<li><a href="#proceso" data-seccion="proceso">How it works</a></li>
 			<li><a href="#servicios" data-seccion="servicios">Services</a></li>
+			<li><a href="#proyectos" data-seccion="proyectos">Projects</a></li>
 			<li><a href="#pilares" data-seccion="pilares">Build a brief</a></li>
 		</ul>
 	</div>
@@ -2039,6 +2081,25 @@ dialog .carta.foto{width:min(72vw,43vh);margin:auto}
 			</div>
 		</div>
 	</section>
+
+	<!-- RECENT PROJECTS -->
+	<section id="proyectos" data-section="projects" aria-labelledby="proj-title">
+<div class="proj-wrap">
+<div class="proj-copy">
+<span class="proj-badge"><i aria-hidden="true"></i>Recent projects<b>01</b></span>
+<h2 id="proj-title">A one-shot HTML library for humans and agents.</h2>
+<p>InstaLanding.ai collects premium landing pages, product concepts, games and motion studies. Each one is a single HTML file you can copy, remix and ship. I designed it, built it and keep it growing.</p>
+<dl class="proj-meta"><dt>Role</dt><dd>Brand, product design, front-end, content</dd><dt>Built with</dt><dd>React, Vite, Supabase, Netlify, AI-assisted generation</dd><dt>Status</dt><dd>Live at instalanding.ai</dd></dl>
+<dl class="proj-stats"><div><dt>100+</dt><dd>One-shot pages</dd></div><div><dt>1</dt><dd>File each</dd></div><div><dt>0</dt><dd>Dependencies</dd></div><div><dt>MIT</dt><dd>Free to remix</dd></div></dl>
+</div>
+<div class="proj-side">
+<div class="proj-browser" role="img" aria-label="Pages from the InstaLanding.ai library scrolling in a browser window">
+<div class="proj-bar" aria-hidden="true"><i></i><i></i><i></i><span>instalanding.ai</span></div>
+<div class="proj-view"><div class="proj-feed"><figure><img src="/assets/img/projects/il-kiln-panel.webp" alt="Kiln page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-prism-evals-editorial.webp" alt="Prism page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-drift-wind-routing.webp" alt="Drift page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-murmur-swarm-tickets.webp" alt="Murmur page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-arcline-neon-glass.webp" alt="Arcline page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-somatic-ai-wellness.webp" alt="Somatic page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-tokenhaus-design-academy.webp" alt="Tokenhaus page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-auren-ai-meditation.webp" alt="Auren page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><div class="proj-dup" aria-hidden="true"><figure><img src="/assets/img/projects/il-kiln-panel.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-prism-evals-editorial.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-drift-wind-routing.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-murmur-swarm-tickets.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-arcline-neon-glass.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-somatic-ai-wellness.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-tokenhaus-design-academy.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-auren-ai-meditation.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure></div></div></div>
+</div>
+<div class="proj-cta"><span class="proj-live"><i aria-hidden="true"></i>Live · instalanding.ai</span><a href="https://instalanding.ai" target="_blank" rel="noopener">Visit instalanding.ai <span aria-hidden="true">↗</span></a></div>
+</div>
+</div></section>
 
 	<!-- PILLARS -->
 	<section id="pilares" data-section="pillars" style="--accent:92 225 21">
@@ -2364,12 +2425,12 @@ dialog .carta.foto{width:min(72vw,43vh);margin:auto}
 	/* nav: highlight the section in view */
 	var enlaces = document.querySelectorAll('nav ul a[data-seccion]');
 	function marcar(id){ enlaces.forEach(function(a){ a.classList.toggle('activo', a.getAttribute('data-seccion') === id); }); }
-	marcar('servicios');
+	marcar('proceso');
 	if('IntersectionObserver' in window){
 		var ioNav = new IntersectionObserver(function(es){
 			es.forEach(function(e){ if(e.isIntersecting) marcar(e.target.id); });
 		}, {rootMargin:'-45% 0px -50% 0px'});
-		['servicios','proceso','pilares'].forEach(function(id){ ioNav.observe(document.getElementById(id)); });
+		['proceso','servicios','proyectos','pilares'].forEach(function(id){ ioNav.observe(document.getElementById(id)); });
 	}
 
 	/* radar: cycle PRODUCT / BRAND / PRESENCE; hover a label to pick one */
