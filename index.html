@@ -1886,17 +1886,13 @@ dialog .carta.foto{width:min(72vw,43vh);margin:auto}
 </style><style>
 #proyectos{position:relative;padding:clamp(68px,8vw,148px) var(--g);background:#0c0e0d;border-block:1px solid #ffffff17;color:#fafbf6;overflow:hidden}
 .proj-wrap{max-width:1390px;margin:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.proj-badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;padding:7px 8px 7px 13px;border-radius:999px;border:1px solid #5ce11559;background:linear-gradient(180deg,#5ce1151f,#5ce1150a);box-shadow:inset 0 1px 0 #ffffff14,0 0 24px -8px #5ce11566;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#d9ffc4;white-space:nowrap}
+.proj-badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;padding:7px 14px 7px 13px;border-radius:999px;border:1px solid #5ce11559;background:linear-gradient(180deg,#5ce1151f,#5ce1150a);box-shadow:inset 0 1px 0 #ffffff14,0 0 24px -8px #5ce11566;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#d9ffc4;white-space:nowrap}
 .proj-badge i{position:relative;width:7px;height:7px;border-radius:50%;background:#5ce115;box-shadow:0 0 8px #5ce115}
 .proj-badge i:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #5ce115;animation:projPing 2.2s cubic-bezier(0,0,.2,1) infinite}
-.proj-badge b{font-weight:400;color:#0c0e0d;background:#a1ff76;border-radius:999px;padding:2px 8px;letter-spacing:.08em}
 @keyframes projPing{0%{transform:scale(.6);opacity:.9}80%,100%{transform:scale(1.9);opacity:0}}
 #proyectos h2{font-family:"nustart display",inter,sans-serif!important;font-weight:400!important;font-synthesis:none;letter-spacing:0!important;text-transform:none;font-size:clamp(25px,3.3vw,55px);line-height:1.12;max-width:15em;margin:0;padding-bottom:.3em;color:#fafbf6}
 #proyectos .proj-copy>p{font:400 clamp(16px,1.25vw,20px)/1.55 inter,sans-serif;letter-spacing:-.015em;color:#dee1dc;margin:0;max-width:46ch;text-wrap:pretty}
-.proj-meta{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:28px 0 0;font:400 14px/1.5 inter,sans-serif}
-.proj-meta dt,.proj-stats dd,.proj-live{font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.proj-meta dt{color:#7d847c;padding-top:3px}
-.proj-meta dd{margin:0;color:#cfd3cd}
+.proj-stats dd,.proj-live{font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .proj-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0 0;border-top:1px solid #ffffff29}
 .proj-stats div{padding:16px 14px 0 0}
 .proj-stats dt{font-family:"nustart display",inter,sans-serif;font-size:clamp(22px,2vw,32px);line-height:1}
@@ -2086,10 +2082,9 @@ dialog .carta.foto{width:min(72vw,43vh);margin:auto}
 	<section id="proyectos" data-section="projects" aria-labelledby="proj-title">
 <div class="proj-wrap">
 <div class="proj-copy">
-<span class="proj-badge"><i aria-hidden="true"></i>Recent projects<b>01</b></span>
+<span class="proj-badge"><i aria-hidden="true"></i>Recent projects</span>
 <h2 id="proj-title">A one-shot HTML library for humans and agents.</h2>
 <p>InstaLanding.ai collects premium landing pages, product concepts, games and motion studies. Each one is a single HTML file you can copy, remix and ship. I designed it, built it and keep it growing.</p>
-<dl class="proj-meta"><dt>Role</dt><dd>Brand, product design, front-end, content</dd><dt>Built with</dt><dd>React, Vite, Supabase, Netlify, AI-assisted generation</dd><dt>Status</dt><dd>Live at instalanding.ai</dd></dl>
 <dl class="proj-stats"><div><dt>100+</dt><dd>One-shot pages</dd></div><div><dt>1</dt><dd>File each</dd></div><div><dt>0</dt><dd>Dependencies</dd></div><div><dt>MIT</dt><dd>Free to remix</dd></div></dl>
 </div>
 <div class="proj-side">
