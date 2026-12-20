@@ -1851,7 +1851,7 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 <style>
 /* Where does your rebrand start: folder cards */
 #pilares .folders{display:flex;justify-content:center;gap:16px;margin:44px auto 0}
-#pilares .fcard{--p:0;all:unset;box-sizing:border-box;position:relative;flex:none;width:300px;height:400px;border-radius:30px;overflow:hidden;cursor:pointer;color:var(--fink);isolation:isolate;-webkit-tap-highlight-color:transparent;transition:box-shadow .35s;font-family:inter,sans-serif}
+#pilares .fcard{--p:0;--u:1px;all:unset;box-sizing:border-box;position:relative;flex:none;width:300px;height:400px;border-radius:30px;overflow:hidden;cursor:pointer;color:var(--fink);isolation:isolate;-webkit-tap-highlight-color:transparent;transition:box-shadow .35s;font-family:inter,sans-serif}
 #pilares .fcard::after{content:"";position:absolute;inset:0;border:10px solid var(--fedge);border-radius:inherit;pointer-events:none;z-index:3;transition:border-color .3s}
 #pilares .fcard[aria-pressed=true]::after{border-color:#5ce115}
 #pilares .fcard[aria-pressed=true]{box-shadow:0 0 0 1px #5ce11566,0 24px 60px -20px #5ce11555}
@@ -1860,26 +1860,28 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 #pilares .f-brand{--fedge:#c1cfde;--fpaper:#e4e7ed;--fink:#121212;--fsoft:rgba(18,18,18,.74);--fbase:#0b4a55}
 #pilares .f-presence{--fedge:#020405;--fpaper:#101b21;--fink:#fff;--fsoft:rgba(255,255,255,.66);--fbase:#5a1c10}
 #pilares .fcard .bg{position:absolute;inset:0;background:var(--fbase);transform:scale(calc(1 + var(--p)*.15));will-change:transform}
-#pilares .fcard .cloth{position:absolute;left:50%;top:0;height:400px;width:323px;max-width:none;margin-left:-161.5px;display:block}
-#pilares .fcard .object{position:absolute;top:130px;left:30px;width:240px;height:240px;max-width:none;display:block;transform:translateY(calc(var(--p)*-97px)) rotate(calc(var(--p)*-10deg));will-change:transform}
-#pilares .fcard .folder,#pilares .fcard .number,#pilares .fcard .eyebrow,#pilares .fcard .state{transform:translateY(calc(var(--p)*100px))}
-#pilares .fcard .folder{position:absolute;top:110px;left:10px;right:10px;height:420px;background:var(--fpaper);border-top-right-radius:20px}
-#pilares .fcard .tab{position:absolute;left:0;top:-30px;width:150px;height:32px;fill:var(--fpaper);display:block}
-#pilares .fcard .number{position:absolute;top:104px;left:30px;font-family:"nustart display",inter,sans-serif;font-size:50px;line-height:1.2}
-#pilares .fcard .eyebrow{position:absolute;top:170px;left:30px;opacity:calc(1 - var(--p)*2.2);font:10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fsoft)}
-#pilares .fcard .state{position:absolute;top:126px;right:26px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:background .25s,border-color .25s,color .25s}
+#pilares .fcard .cloth{position:absolute;left:50%;top:0;height:calc(400*var(--u));width:calc(323*var(--u));max-width:none;margin-left:calc(-161.5*var(--u));display:block}
+#pilares .fcard .object{position:absolute;top:calc(130*var(--u));left:calc(30*var(--u));width:calc(240*var(--u));height:calc(240*var(--u));max-width:none;display:block;transform:translateY(calc(var(--p)*-97*var(--u))) rotate(calc(var(--p)*-10deg));will-change:transform}
+#pilares .fcard .folder,#pilares .fcard .number,#pilares .fcard .eyebrow,#pilares .fcard .state{transform:translateY(calc(var(--p)*100*var(--u)))}
+#pilares .fcard .folder{position:absolute;top:calc(110*var(--u));left:calc(10*var(--u));right:calc(10*var(--u));height:calc(420*var(--u));background:var(--fpaper);border-top-right-radius:calc(20*var(--u))}
+#pilares .fcard .tab{position:absolute;left:0;top:calc(-30*var(--u));width:calc(150*var(--u));height:calc(32*var(--u));fill:var(--fpaper);display:block}
+#pilares .fcard .number{position:absolute;top:calc(104*var(--u));left:calc(30*var(--u));font-family:"nustart display",inter,sans-serif;font-size:calc(50*var(--u));line-height:1.2}
+#pilares .fcard .eyebrow{position:absolute;top:calc(170*var(--u));left:calc(30*var(--u));opacity:calc(1 - var(--p)*2.2);font:calc(10.5*var(--u)) var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fsoft)}
+#pilares .fcard .state{position:absolute;top:calc(126*var(--u));right:calc(26*var(--u));width:calc(32*var(--u));height:calc(32*var(--u));border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:background .25s,border-color .25s,color .25s}
 #pilares .fcard .state svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #pilares .fcard .state .ok{display:none}
 #pilares .fcard[aria-pressed=true] .state{background:#5ce115;border-color:#5ce115;color:#071003}
 #pilares .fcard[aria-pressed=true] .state .add{display:none}
 #pilares .fcard[aria-pressed=true] .state .ok{display:block}
-#pilares .fcard .text{position:absolute;left:30px;right:30px;bottom:32px;display:flex;flex-direction:column;gap:7px;z-index:2;text-align:left}
-#pilares .fcard .t{display:block;font:700 19px/1.15 inter,sans-serif;letter-spacing:-.02em}
-#pilares .fcard .d{display:block;font:400 14px/1.4 inter,sans-serif;color:var(--fsoft)}
-#pilares .fcard .pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-#pilares .fcard .pills span{font:9.5px var(--mono);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding:4px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fink) 25%,transparent);color:var(--fsoft)}
+#pilares .fcard .text{position:absolute;left:calc(30*var(--u));right:calc(30*var(--u));bottom:calc(32*var(--u));display:flex;flex-direction:column;gap:calc(7*var(--u));z-index:2;text-align:left}
+#pilares .fcard .t{display:block;font:700 calc(19*var(--u))/1.15 inter,sans-serif;letter-spacing:-.02em}
+#pilares .fcard .d{display:block;font:400 calc(14*var(--u))/1.4 inter,sans-serif;color:var(--fsoft)}
+#pilares .fcard .pills{display:flex;flex-wrap:wrap;gap:calc(5*var(--u));margin-top:calc(6*var(--u))}
+#pilares .fcard .pills span{font:calc(9.5*var(--u)) var(--mono);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding:calc(4*var(--u)) calc(7*var(--u));border-radius:calc(999*var(--u));border:1px solid color-mix(in srgb,var(--fink) 25%,transparent);color:var(--fsoft)}
 #pilares .brief-row .nsBuild{margin:34px auto 0}
 @media(max-width:1000px){#pilares .folders{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--g,20px) 18px;margin-inline:calc(var(--g,20px)*-1);scrollbar-width:none}#pilares .folders::-webkit-scrollbar{display:none}#pilares .fcard{scroll-snap-align:center}}
+#pilares .cabecera{display:block;max-width:none}
+@media(min-width:1001px){#pilares .folders{justify-content:space-between}#pilares .fcard{flex:1 1 0;min-width:0;width:auto;height:auto;aspect-ratio:3/4;container-type:inline-size;--u:calc(100cqw/300)}}
 </style>
 </head>
 <body>
