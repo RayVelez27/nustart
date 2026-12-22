@@ -1810,7 +1810,7 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 .proj-badge i{position:relative;width:7px;height:7px;border-radius:50%;background:#5ce115;box-shadow:0 0 8px #5ce115}
 .proj-badge i:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #5ce115;animation:projPing 2.2s cubic-bezier(0,0,.2,1) infinite}
 @keyframes projPing{0%{transform:scale(.6);opacity:.9}80%,100%{transform:scale(1.9);opacity:0}}
-#proyectos h2{font-family:"nustart display",inter,sans-serif!important;font-weight:400!important;font-synthesis:none;letter-spacing:0!important;text-transform:none;font-size:clamp(25px,3.3vw,55px);line-height:1.12;max-width:15em;margin:0;padding-bottom:.3em;color:#fafbf6}
+#proyectos h2,#proyectos .proj-title{font-family:"nustart display",inter,sans-serif!important;font-weight:400!important;font-synthesis:none;letter-spacing:0!important;text-transform:none;font-size:clamp(25px,3.3vw,55px);line-height:1.12;max-width:15em;margin:0;padding-bottom:.3em;color:#fafbf6}
 #proyectos .proj-copy>p{font:400 clamp(16px,1.25vw,20px)/1.55 inter,sans-serif;letter-spacing:-.015em;color:#dee1dc;margin:0;max-width:46ch;text-wrap:pretty}
 .proj-stats dd,.proj-live{font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .proj-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0 0;border-top:1px solid #ffffff29}
@@ -1839,6 +1839,27 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 .proj-cta a:focus-visible{outline:2px solid #a1ff76;outline-offset:3px}
 @media(max-width:900px){.proj-wrap{grid-template-columns:1fr;max-width:620px}.proj-browser{transform:none}.proj-stats{grid-template-columns:repeat(2,1fr);row-gap:16px}}
 @media(prefers-reduced-motion:reduce){.proj-feed{animation:none}.proj-badge i:after{animation:none;opacity:0}.proj-browser{transform:none}}
+.proj-head{max-width:1390px;margin:0 auto}
+.proj-idx{display:block;margin:0 0 14px;font:10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#7c827a}
+.proj-idx b{font-weight:400;color:#a1ff76}
+.proj-wrap+.proj-wrap{margin-top:clamp(56px,7vw,120px);padding-top:clamp(56px,7vw,120px);border-top:1px solid #ffffff17}
+.proj-flip{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.proj-flip .proj-copy{order:2}
+.proj-three{grid-template-columns:repeat(3,1fr);column-gap:18px}
+.proj-three dd{line-height:1.55}
+.proj-cine{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid #ffffff22;background:#000;box-shadow:0 40px 90px -30px #000,0 0 120px -40px #f0a94b66;transform:perspective(1600px) rotateY(7deg) rotateX(2deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proj-cine img{display:block;width:100%;height:auto;aspect-ratio:1920/804;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.proj-cine:hover{transform:none}
+.proj-cine:hover img{transform:scale(1.04)}
+.proj-cine:focus-visible{outline:2px solid #a1ff76;outline-offset:4px}
+.proj-scope{position:absolute;left:16px;top:13px;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffffffb8}
+.proj-play{position:absolute;inset:0;display:grid;place-items:center}
+.proj-play span{display:flex;align-items:center;gap:11px;padding:13px 20px 13px 15px;border-radius:99px;background:#fafbf6;color:#060706;font:700 14px inter,sans-serif;box-shadow:0 14px 40px #000a;transition:transform .25s}
+.proj-play span:before{content:"";border-left:11px solid #060706;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:5px}
+.proj-cine:hover .proj-play span{transform:scale(1.05)}
+.proj-amber i{background:#f0a94b;box-shadow:0 0 8px #f0a94b}
+@media(max-width:900px){.proj-head{max-width:620px}.proj-flip{grid-template-columns:1fr}.proj-flip .proj-copy{order:0}.proj-cine{transform:none}.proj-three{grid-template-columns:1fr;row-gap:14px}}
+@media(prefers-reduced-motion:reduce){.proj-cine,.proj-cine img{transform:none!important;transition:none}}
 </style>
 <style>
 .ray-who{display:grid;gap:4px}
@@ -2044,9 +2065,10 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 
 	<!-- RECENT PROJECTS -->
 	<section id="proyectos" data-section="projects" aria-labelledby="proj-title">
+<div class="proj-head"><span class="proj-badge"><i aria-hidden="true"></i>Recent projects</span></div>
 <div class="proj-wrap">
 <div class="proj-copy">
-<span class="proj-badge"><i aria-hidden="true"></i>Recent projects</span>
+<span class="proj-idx"><b>01</b> / 02 · Product</span>
 <h2 id="proj-title">A one-shot HTML library for humans and agents.</h2>
 <p>InstaLanding.ai collects premium landing pages, product concepts, games and motion studies. Each one is a single HTML file you can copy, remix and ship. I designed it, built it and keep it growing.</p>
 <dl class="proj-stats"><div><dt>100+</dt><dd>One-shot pages</dd></div><div><dt>1</dt><dd>File each</dd></div><div><dt>0</dt><dd>Dependencies</dd></div><div><dt>MIT</dt><dd>Free to remix</dd></div></dl>
@@ -2057,6 +2079,18 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 <div class="proj-view"><div class="proj-feed"><figure><img src="/assets/img/projects/il-kiln-panel.webp" alt="Kiln page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-prism-evals-editorial.webp" alt="Prism page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-drift-wind-routing.webp" alt="Drift page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-murmur-swarm-tickets.webp" alt="Murmur page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-arcline-neon-glass.webp" alt="Arcline page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-somatic-ai-wellness.webp" alt="Somatic page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-tokenhaus-design-academy.webp" alt="Tokenhaus page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-auren-ai-meditation.webp" alt="Auren page from the InstaLanding library" width="800" height="400" loading="lazy" decoding="async"></figure><div class="proj-dup" aria-hidden="true"><figure><img src="/assets/img/projects/il-kiln-panel.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-prism-evals-editorial.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-drift-wind-routing.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-murmur-swarm-tickets.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-arcline-neon-glass.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-somatic-ai-wellness.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-tokenhaus-design-academy.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/projects/il-auren-ai-meditation.webp" alt="" width="800" height="400" loading="lazy" decoding="async"></figure></div></div></div>
 </div>
 <div class="proj-cta"><span class="proj-live"><i aria-hidden="true"></i>Live · instalanding.ai</span><a href="https://instalanding.ai" target="_blank" rel="noopener">Visit instalanding.ai <span aria-hidden="true">↗</span></a></div>
+</div>
+</div>
+<div class="proj-wrap proj-flip">
+<div class="proj-copy">
+<span class="proj-idx"><b>02</b> / 02 · Cinematic film</span>
+<h3 class="proj-title">A found-footage trailer, made by one person.</h3>
+<p>In This Twilight is a 1:44 trailer about the end of an ordinary world, told through camcorder clips from Southern Washington and cut to a gospel choir. The craft were built in Blender; Claude measured the song and planned every cut to the beat.</p>
+<dl class="proj-stats proj-three"><div><dt>1</dt><dd>Creator. A studio-grade trailer, no film crew</dd></div><div><dt>43</dt><dd>Shots, one cinematic look start to finish</dd></div><div><dt>±90ms</dt><dd>Every cut locked to the music</dd></div></dl>
+</div>
+<div class="proj-side">
+<a class="proj-cine" href="/in-this-twilight/" aria-label="In This Twilight: watch the trailer and see how it was made"><img src="/assets/img/twilight/poster-balloon.webp" alt="A giant saucer hangs over a hot-air balloon as the sun sets behind a valley town" width="1920" height="804" loading="lazy" decoding="async"><span class="proj-scope" aria-hidden="true">2.39:1 · 1:44</span><span class="proj-play" aria-hidden="true"><span>Watch the case study</span></span></a>
+<div class="proj-cta"><span class="proj-live proj-amber"><i aria-hidden="true"></i>Case study · Blender + Claude</span><a href="/in-this-twilight/">See how it was made <span aria-hidden="true">↗</span></a></div>
 </div>
 </div></section>
 
