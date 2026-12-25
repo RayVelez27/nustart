@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060706">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Going Forth By Day · A playable case study · nustart.</title>
+<meta name="description" content="Fly a ship with a human face through one night, from sunset to sunrise. A one-minute browser game, and what a game could do for your brand.">
+<link rel="canonical" href="https://nustart.ai/going-forth-by-day/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Going Forth By Day · A playable case study">
+<meta property="og:description" content="Fly a ship with a human face through one night, from sunset to sunrise. Plays in your browser.">
+<meta property="og:url" content="https://nustart.ai/going-forth-by-day/">
+<meta property="og:image" content="https://nustart.ai/assets/img/forth/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"nustart display";src:url(data:font/woff2;base64,d09GMgABAAAAAAigAAoAAAAAE8AAAAhRAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAgUIKnQSTPwE2AiQDgigLgRYABCAFeAeBNhuwDaOidnBSTIB/JtjN+xADHxQUTLAr0g5OunCITZ5FqAwWlnj47968b2Y3jbt9oH8C1rBSQKOtUqlYaS0c0N2Ih/ItBWN9BrYNjIx6y7G8+n5m80szcxxf0h7OTUHRhqbgTQAveMnrHIq6sf/fO7UpSkX+AyQljQIA8gJNCPTukpUCsFNETcA58oKLAMG/1n71Fj0uIdZF0x9CIyVKXO79m5v95nuY3X5lUWmeIJFIUUyqaGOIVAuRjslwtiDWGXaBFPaiX0VOR3GtDSZUPiJDUwK+qibyWdkAss98N8VP6hpo8CTcoWFQYDkD5nd2EigYMSWPoI6bj2/FLuVGFXQ9RWFjdx7lW3GX1j5dbE0FRMPAepgnCfkkQY7PQ0zLISjNJiJMRSnAT8ZChEdASEJKQU1DR8/AyMTMys7JyycEwBwA99gE5Bv0lv97khyigCkShKbKgTQrQa2CmqoOiYpW+yYgkE5UE0nlmJAvl7mxTfHt5sAdn7dTzp7NNpsNi3FXDrZ5a7nbIKbds+1eIS7p+3lTSgzZNLFwGFnx3WHlCG33S97rYnvZMpvx4TmYRqpiw6A3epe9hDhYhrX8tiKkz0OsgQ3V107Ys0rYeBdgRTN4T9asIaQ2ltFdE3Aa1+ZTcupCMdWGadFIlpm4smSW2xauuth4Hgebroba8NDLX/bAt84aZjeMljkxjaVpsUsa8ssNKaOxqg2ZGCqV3gkzq+WjY/DkyG9fZJTvxanPbaAo4HO8C3hFoLrEEJdfmPO0S+7pTaXYSPbrgq/EcD6LdWlh2YDgbG1ghzpGjyXbMETqYhsroOov8PguQMVOVpdv2lw9jUk5W99pbQmjOPCBaDWs5fO5AOzw2eGCaDqVcw3pq5R0SjOQaH66gSo77ynELpKjzSPU701ziJ/94OozTHguq7G2KWHgCirL3qCFgKhLmMCtF6WZGJCC8xCwHl18RPIqjMbUN4ysTKYFOMSU7wy8WIiulEWH1djyHMvmpRr+lVMml11T87ehGiSuhgqv7BIbr4sQrV9eHHJtbhVjGZZZ6uk8JJo6uHbXMDGI56EE3EEIEcE9xM4MXFDTAsqeaJQ60alqgOIyAp8l6ljFJW6m+fSNq7EqYNLHO8NrrkvUaLCzaJzBokI2U+zdhPIyi566zNrTThcqkr6d8eXLQ5o1TlO1ThXdyhiaY7DC64f/Bh5fBcAf+uTWZYmWvY9mqdNxdlkuzcXO369/H7IQS4WQ20zgHPXBOQs4SjpWCbFSyc31EMI38BLnvy476zk021HiiItlNaxu+MT5W84/oZsQ4UzCWRLOgCZpjqOOoaolIXRk/BAMGaqgJ7UVHjSo9VCvMn7Azo5VU1A9z3fQlY9Yfer3gQut6reCq4W4SqHVjy5D5mfsTEVeHcSKHdq3x4AXL1+82DlBAe6kQHlv6dQb7NqlZD6xaafHuGoKmZrjGOkswGJrICt/e2YuH9TpZznim5c4Qw7O49WTEYLWOFsH+l1NcxxwXDC24fXryEgV8tWvb49nWbLdIyLCO/KN50AR8s2kabxr1rB80ZbzsZMfClFbffjk58zPwn4Fyn5IrZN+rFICpJ6Fw3EZpqHFrhbrM30rFk9ebmyLYXpvUpAcjkWyKa7CZNsTDlRqwf99+/8rWKvJHhP5j7ZjHf0u3FqE75auWbLmOyy6bOjH/KzMMY8StiWjqny3TEgyXbp0sY3idA5GjYz0pVyqy+5Z9SYMz9OHY3YXz+mdw8ND0jj/BSs3NfVHGvzSso1VXXPEco8whfqTi0ZKWauSOatRNg8JnK86Bg+VBZQBkACwI7SGtCpWaAqhvnKTPoFDXuD9vIQw/V8OeYmf5nRPipZeJETOV6VLnk/2/o64QU8Kft8r7QOCxuJ2leGxgTurhXNeXp0DbsC2d5cw75TPNZAnf2JU1LsuZpulKPWCVzFmObSeaQqyq+pRoixJ4lz0nalVMq9rwMV29YcGFiCOwDiU1+IG/Rk3ePJl1BPmTmJHrN+2bt1ZKD5+rMS+fRtW8orheo0JF+9uqK0V57MNMvrgByFUOCCTzsQEhZpkZNTAoJ3vSTfAdvcQ2Cq/6Ff5p+DJQJ7MRJm6OLoQw0kKdFXd5GOFJjt2zHdR13yjOmmkQ2b20o2Xl2IPKYsFAieIgT73q3Pz7r70djXkzjIN15Yt7bb+zNpLSU2L+13ABfa8zOmMjFyy+C1Iqv9xhD066uye2UOuLCp17sSPdlwhYgGmpvW14YZ7zPajR9mRBYJzAev7t+23If8Ni7EvlKDAvXCB/Qc8F8Qa/gZfdtBFusiUCQ/5xlZgw42FNk92pMwgXf5JcToHUY2MjKZMbLqw6Z+LmyIw3JlWmjacUNfJJMPNeSuoQvyAr6y4omRXUIK5TWxLCKo5SnZ7TMQkhWOwh11VA5Fl0L7vxOLLtNFBQ98W0EQbEzSkzLMAq5sQcl6CBnD+e/xUFixCV5r/ntcoqcnoT6guOb/Ba+zpUm++VIKpSV1kEE7jp7aOVo0QFRYRntaei19LsQRIHUtx8l4ZrSh93hhtQ4/CbEp+QL05dLSCBQKNkrUpm17GBg0a2hP2vGlZjklX/VL8QhlkEePD36p5QUnxrI6rjglEPtvjMuSg/emwTZ3L2aoprgcE/bB6eXP4oPMkT6EWB7AWCUSApwnSC9ARrUEgAQZ1hSCwrd6/taF8maP8z9UVHdxd3YxdSkxkZt1GT3aef6uYW6LMO7dQiCeQGwFDZeQUlFRfKEzVemLxxOaJw4dc3DxfNhzHLwYtLoGPKCmFG96NNBamjCySnLyCopIyngqaKrIaib8hdQ0cbBRNDHQtbR1dPX1UAAAA) format("woff2");font-weight:400;font-style:normal;font-display:block}@font-face{font-family:inter;font-weight:400;font-display:swap;src:url(/assets/fonts/inter-400.woff) format("woff")}@font-face{font-family:inter;font-weight:700;font-display:swap;src:url(/assets/fonts/inter-700.woff) format("woff")}
+:root{--bg:#060706;--panel:#0d0f0e;--line:#ffffff17;--line2:#ffffff29;--ink:#fafbf6;--soft:#b9bdb8;--dim:#7c827a;--lime:#5ce115;--lime2:#a1ff76;--amber:#f0a94b;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--g:5.4vw;--max:1390px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 16px/1.6 inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto}
+.disp{font-family:"nustart display",inter,sans-serif;font-weight:400;letter-spacing:0;font-synthesis:none}
+h1,h2,h3{margin:0;font-weight:400}
+h2.disp{font-size:clamp(30px,3.6vw,58px);line-height:1.1;margin-bottom:22px;max-width:16em}
+p{margin:0 0 16px;color:var(--soft)}
+.badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;padding:7px 14px 7px 13px;border-radius:999px;border:1px solid #5ce11559;background:linear-gradient(180deg,#5ce1151f,#5ce1150a);box-shadow:inset 0 1px 0 #ffffff14,0 0 24px -8px #5ce11566;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#d9ffc4;white-space:nowrap}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.eyebrow{font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:99px;font:500 14px inter,sans-serif;padding:12px 19px;text-decoration:none;border:1px solid #ffffff40;color:#fff;background:#131513;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--lime);color:#d9ffc4}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:#071003}
+.btn.lime:hover{background:var(--lime2);color:#071003}
+
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;height:76px;padding:0 var(--g);display:flex;align-items:center;justify-content:space-between}
+nav.top .logo{width:118px;height:auto;display:block}
+
+
+
+
+/* hero */
+.hero{padding:clamp(48px,6vw,96px) var(--g) clamp(56px,7vw,110px)}
+.hero-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(30px,3.5vw,52px)}
+.hero h1{font-size:clamp(46px,7.4vw,124px);line-height:.95}
+.hero .sub{font-size:clamp(17px,1.4vw,22px);color:#dee1dc;max-width:34ch;margin:0}
+.player{position:relative;aspect-ratio:1920/804;transition:aspect-ratio .5s;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 40px 120px -40px #000}
+.player.on{aspect-ratio:16/9}
+.player img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s}
+/* z-index keeps the button above the poster, which gets its own layer when it zooms on hover */
+.player button{all:unset;position:absolute;inset:0;z-index:1;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.player button:hover + img,.player:hover img{transform:scale(1.02)}
+/* trailer button, adapted from Uiverse.io by Ashon-G */
+.glow{--duration:7s;--c1:rgba(255,163,26,.7);--c2:#1a23ff;--c3:#e21bda;--c4:rgba(255,232,26,.7);position:relative;isolation:isolate;display:block;font:600 17px/1.5 inter,sans-serif;letter-spacing:.01em;color:#fff;transition:transform .25s}
+.glow:after{content:"";position:absolute;inset:5px;z-index:-1;background:#ffdf57;opacity:.6;filter:blur(13px)}
+.glow:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 3px 12px rgba(255,223,52,.9),inset 0 -3px 4px rgba(255,250,215,.8)}
+.glow-in{position:relative;display:block;overflow:hidden;isolation:isolate;padding:17px 32px 17px 26px}
+.glow-label{position:relative;z-index:1;display:flex;align-items:center;gap:13px;white-space:nowrap;text-shadow:0 1px 3px #3a0a4acc,0 0 12px #3a0a4a99}
+.glow-label:before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 1px 2px #3a0a4a99)}
+/* the circles were drawn for a 132 x 48 button; this layer stretches them to fit ours */
+.glow-dots{position:absolute;left:0;top:0;width:132px;height:48px;transform:scale(2,1.25);transform-origin:0 0}
+.glow-dots i{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;animation:var(--duration) linear infinite}
+.player button:hover .glow{--duration:1.4s;transform:scale(1.05)}
+.glow-dots i:nth-child(12){background:var(--c4);filter:blur(8px);transform:translate(0px,-40px);animation-name:glow-1}
+.glow-dots i:nth-child(11){background:var(--c1);filter:blur(12px);transform:translate(92px,8px);animation-name:glow-2}
+.glow-dots i:nth-child(10){background:var(--c2);filter:blur(14px);transform:translate(-12px,-12px);animation-name:glow-3}
+.glow-dots i:nth-child(9){background:var(--c2);filter:blur(14px);transform:translate(80px,-12px);animation-name:glow-4}
+.glow-dots i:nth-child(8){background:var(--c3);filter:blur(16px);transform:translate(12px,-4px);animation-name:glow-5}
+.glow-dots i:nth-child(7){background:var(--c3);filter:blur(16px);transform:translate(56px,16px);animation-name:glow-6}
+.glow-dots i:nth-child(6){background:var(--c1);filter:blur(12px);transform:translate(8px,28px);animation-name:glow-7}
+.glow-dots i:nth-child(5){background:var(--c1);filter:blur(12px);transform:translate(28px,-4px);animation-name:glow-8}
+.glow-dots i:nth-child(4){background:var(--c4);filter:blur(8px);transform:translate(20px,-12px);animation-name:glow-9}
+.glow-dots i:nth-child(3){background:var(--c4);filter:blur(8px);transform:translate(64px,16px);animation-name:glow-10}
+.glow-dots i:nth-child(2){background:var(--c1);filter:blur(12px);transform:translate(4px,4px);animation-name:glow-11}
+.glow-dots i:nth-child(1){background:var(--c1);filter:blur(14px);transform:translate(52px,4px);animation-name:glow-12}
+@keyframes glow-1{33%{transform:translate(0px,16px)}66%{transform:translate(12px,64px)}}
+@keyframes glow-2{33%{transform:translate(80px,-10px)}66%{transform:translate(72px,-48px)}}
+@keyframes glow-3{33%{transform:translate(20px,12px)}66%{transform:translate(12px,4px)}}
+@keyframes glow-4{33%{transform:translate(76px,-12px)}66%{transform:translate(112px,-8px)}}
+@keyframes glow-5{33%{transform:translate(84px,28px)}66%{transform:translate(40px,-32px)}}
+@keyframes glow-6{33%{transform:translate(28px,-16px)}66%{transform:translate(76px,-56px)}}
+@keyframes glow-7{33%{transform:translate(8px,28px)}66%{transform:translate(20px,-60px)}}
+@keyframes glow-8{33%{transform:translate(32px,-4px)}66%{transform:translate(56px,-20px)}}
+@keyframes glow-9{33%{transform:translate(20px,-12px)}66%{transform:translate(80px,-8px)}}
+@keyframes glow-10{33%{transform:translate(68px,20px)}66%{transform:translate(100px,28px)}}
+@keyframes glow-11{33%{transform:translate(4px,4px)}66%{transform:translate(68px,20px)}}
+@keyframes glow-12{33%{transform:translate(56px,0px)}66%{transform:translate(60px,-32px)}}
+@media(max-width:740px){.glow{font-size:15px}.glow-in{padding:13px 24px 13px 20px}}
+@media(prefers-reduced-motion:reduce){.glow,.player img{transition:none}.glow-dots i{animation:none}}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .yt{position:absolute;right:16px;bottom:14px;font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffffffb0;text-decoration:none;pointer-events:auto}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.facts div{flex:1 1 140px;padding:18px 20px 0 0}
+.facts dt{font-family:"nustart display",inter,sans-serif;font-size:clamp(26px,2.4vw,38px);line-height:1}
+.facts dd{margin:8px 0 0;font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.fiction{margin-top:24px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+section.blk{padding:clamp(68px,8vw,148px) var(--g);border-top:1px solid var(--line);background:#0c0e0d}
+section.blk.dark{background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.lead{font-size:clamp(18px,1.4vw,22px);color:#dee1dc;max-width:52ch}
+blockquote{margin:28px 0 0;padding:0 0 0 20px;border-left:2px solid var(--lime);font:italic 400 clamp(18px,1.5vw,23px)/1.45 Georgia,serif;color:#e9ece6}
+blockquote cite{display:block;margin-top:10px;font:normal 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.scope{width:100%;height:auto;aspect-ratio:2.39/1;object-fit:cover;border-radius:10px;background:#000}
+figure{margin:0}
+figcaption{font:11px/1.5 var(--mono);letter-spacing:.04em;color:var(--dim);margin-top:10px}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:clamp(40px,5vw,72px);background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ideas div{background:#0c0e0d;padding:26px 26px 28px}
+.ideas span{font:11px var(--mono);color:var(--lime2);letter-spacing:.14em}
+.ideas h3{font:600 19px/1.25 inter,sans-serif;letter-spacing:-.02em;margin:12px 0 8px}
+.ideas p{font-size:15px;margin:0}
+
+.acts button:hover,.acts button:focus-visible{background:#5ce11514}
+.beats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px);margin-top:clamp(40px,5vw,72px)}
+.beats figure{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 10px 18px}
+.beats .scope{border-radius:8px}
+.beats h3{font:600 17px/1.3 inter,sans-serif;letter-spacing:-.02em;margin:14px 6px 6px}
+.beats p{font-size:14.5px;margin:0 6px}
+.beats .t{display:block;margin:14px 6px 0;font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lime2)}
+.beats .t + h3{margin-top:6px}
+
+/* process */
+.steps{list-style:none;margin:clamp(36px,4vw,60px) 0 0;padding:0;border-bottom:1px solid var(--line2)}
+.steps li{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr) 150px;gap:28px;padding:28px 0;border-top:1px solid var(--line2);align-items:start}
+.steps .n{font-family:"nustart display",inter,sans-serif;font-size:34px;line-height:1;color:var(--dim)}
+.steps h3{font:500 clamp(18px,1.4vw,22px)/1.25 inter,sans-serif;letter-spacing:-.03em;color:#fff}
+.steps p{margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tag{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--soft);white-space:nowrap}
+.tag.c{border-color:#5ce11566;color:#d9ffc4;background:#5ce11512}
+.tag.b{border-color:#f0a94b66;color:#ffd9a3;background:#f0a94b10}
+
+/* craft */
+.craft{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:clamp(30px,4vw,52px)}
+.craft h3{font:10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.craft ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line2)}
+.craft li{padding:18px 0;border-top:1px solid var(--line2);font-size:16px;color:var(--soft)}
+.craft li strong{color:#fff;font-weight:500}
+.craft .no li{color:#8d938b}
+.craft .no li:before{content:"×";color:#ff6b5a;margin-right:12px;font-family:var(--mono)}
+.craft .yes li:before{content:"→";color:var(--lime2);margin-right:12px;font-family:var(--mono)}
+
+/* for your brand */
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(36px,4vw,60px)}
+.uses div{position:relative;padding:28px 26px 30px;border-radius:18px;background:linear-gradient(180deg,#121513,#0b0d0c);border:1px solid var(--line);overflow:hidden}
+.uses div:after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#5ce11526,transparent 65%)}
+.uses .k{font:10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lime2)}
+.uses h3{font-family:"nustart display",inter,sans-serif;font-size:clamp(24px,2.1vw,32px);line-height:1.1;margin:16px 0 12px}
+.uses p{font-size:15px;margin:0}
+.cta{margin-top:clamp(56px,7vw,110px);padding:clamp(36px,5vw,72px);border-radius:24px;border:1px solid #5ce11540;background:radial-gradient(120% 140% at 0% 0%,#5ce1151c,transparent 55%),#0b0d0c;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:32px;align-items:end}
+.cta h2{font-size:clamp(30px,3.8vw,62px);line-height:1.05;margin:0 0 14px}
+.cta p{margin:0;max-width:48ch}
+.cta .acts2{display:flex;gap:10px;flex-wrap:wrap}
+
+/* credits/footer */
+.credits{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px 0 0;margin-top:clamp(56px,6vw,90px);border-top:1px solid var(--line2)}
+.credits h4{margin:0 0 8px;font:10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:400}
+.credits p{font-size:14px;margin:0}
+footer{padding:28px var(--g) 110px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--lime2)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:1000px){
+
+ .hero-head,.two,.craft,.cta{grid-template-columns:1fr}
+ .ideas,.beats,.uses{grid-template-columns:1fr}
+ .steps li{grid-template-columns:54px 1fr;gap:10px 18px}
+ .steps li p,.steps .tags{grid-column:2}
+ .tags{justify-content:flex-start}
+ .credits{grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px){
+ :root{--g:6vw}
+ nav.top{height:64px}
+
+ .claude,.credits{grid-template-columns:1fr}
+ .player{border-radius:12px}
+}
+.player,.player.on{aspect-ratio:16/9}
+.under{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.under p{margin:0;font-size:15px}.fs{cursor:pointer}
+.scope{aspect-ratio:16/9}
+blockquote{border:0;padding:0;font:400 clamp(20px,1.9vw,28px)/1.45 inter,sans-serif}
+.night{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:44px;align-items:end;height:230px}
+.gate{all:unset;box-sizing:border-box;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;color:var(--soft);font-size:14px}
+.gate i{display:block;width:100%;border:2px solid #0fb8b0;border-bottom:0;border-radius:99px 99px 0 0;background:linear-gradient(#0fb8b030,#0fb8b005);transition:border-color .2s}
+.gate[aria-pressed=true]{color:#ffe2a0}.gate.lit i{border-color:#ffb545;background:linear-gradient(#ffa51e45,#ffa51e08)}
+#hour{min-height:112px;border-top:1px solid var(--line2);padding-top:20px;margin-top:4px}
+#hour h3{font:600 20px/1.3 inter,sans-serif;margin:0 0 6px;color:#ffe2a0}#hour p{margin:0}
+.steps li{grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr) 190px}
+.wide{margin-top:clamp(36px,4vw,60px)}
+@media(max-width:1000px){.steps li{grid-template-columns:54px minmax(0,1fr)}}
+@media(max-width:740px){.player,.player.on{aspect-ratio:3/4.3}.night{gap:3px;height:180px}.gate{font-size:12px}.gate i{border-width:1.5px}}
+.gate:focus-visible{outline:3px solid #19c9c0;outline-offset:3px}
+#story,#night,#process,#craft{scroll-margin-top:76px}
+</style>
+<style>
+/* site menu: a pill that opens into a panel. The same block is used on every page. */
+#menu,#menu *{box-sizing:border-box}
+nav:has(#menu){pointer-events:none}nav:has(#menu)>*{pointer-events:auto}
+#menu{position:relative;--in:cubic-bezier(.76,0,.24,1)}
+#menu button{all:unset;box-sizing:border-box;position:relative;z-index:2;display:block;width:104px;height:44px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#menu button span{display:grid;place-items:center;height:44px;font:600 14px/1 inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:#fafbf5;color:#080908;transition:transform .5s var(--in)}
+#menu button span+span{background:#5ce115;color:#071003}
+#menu button:hover span:first-child{background:#5ce115}
+#menu button:hover span+span{background:#a1ff76}
+#menu.open button span{transform:translateY(-100%)}
+#menu-panel{position:absolute;z-index:1;top:-8px;right:-8px;width:min(430px,calc(100vw - 2*var(--g,24px) + 16px));max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;padding:84px 32px 30px;background:linear-gradient(45deg,#0000 calc(50% - 1px),#ffffff40 0) right top/22px 22px no-repeat,linear-gradient(225deg,#0000 calc(50% - 1px),#ffffff40 0) left bottom/22px 22px no-repeat,#101210;box-shadow:inset 0 0 0 1px #ffffff24;visibility:hidden;clip-path:polygon(calc(100% - 112px) 8px,calc(calc(100% - 8px) - 16px) 8px,calc(100% - 8px) calc(8px + 16px),calc(100% - 8px) 52px,calc(calc(100% - 112px) + 16px) 52px,calc(100% - 112px) calc(52px - 16px));transition:clip-path .6s var(--in),visibility 0s .6s}
+#menu.open #menu-panel{visibility:visible;clip-path:polygon(0px 0px,calc(100% - 22px) 0px,100% calc(0px + 22px),100% 100%,calc(0px + 22px) 100%,0px calc(100% - 22px));transition:clip-path .6s var(--in),visibility 0s}
+#menu-panel a{display:block;color:#fafbf6;text-decoration:none;opacity:0;transform:translateY(22px);transition:color .2s,opacity .2s,transform .2s}
+#menu.open #menu-panel a{opacity:1;transform:none;transition:color .2s,opacity .5s calc(.22s + var(--i)*.05s),transform .6s cubic-bezier(.2,.7,.2,1) calc(.22s + var(--i)*.05s)}
+#menu-panel .big a{padding:8px 0;font:400 clamp(26px,7.4vw,36px)/1.15 "nustart display",inter,sans-serif;letter-spacing:0}
+#menu-panel .small{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:22px;padding-top:16px;border-top:1px solid #ffffff1f}
+#menu-panel .small a{padding:11px 0;font:400 15px/1.35 inter,system-ui,sans-serif;letter-spacing:-.01em;color:#c9cdc6}
+#menu-panel a:hover,#menu-panel a.activo,#menu-panel a[aria-current]{color:#a1ff76}
+#menu-panel a:focus-visible{outline:2px solid #a1ff76;outline-offset:2px;border-radius:6px;box-shadow:none}
+@media(max-width:480px){#menu-panel{padding-inline:26px}}
+@media(prefers-reduced-motion:reduce){#menu *,#menu.open #menu-panel,#menu.open #menu-panel a{transition:none!important}}
+</style>
+<style>
+/* Turn: the button and field shape, from the n and u in the logo. --t1 cuts top right and bottom left, --t2 the other two;
+   buttons swap them on hover. --cut sets the size. --ln is the outline colour, also drawn along the cuts, where a border can't go. */
+@property --t1{syntax:"<length>";inherits:false;initial-value:0px}
+@property --t2{syntax:"<length>";inherits:false;initial-value:0px}
+#menu button, #menu button:after, .btn, .glow-in, .glow:before{--t1:var(--cut,16px);--t2:0px;border-radius:0!important;
+	clip-path:polygon(var(--t2) 0,calc(100% - var(--t1)) 0,100% var(--t1),100% calc(100% - var(--t2)),calc(100% - var(--t2)) 100%,var(--t1) 100%,0 calc(100% - var(--t1)),0 var(--t2))!important;
+	background-image:linear-gradient(45deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(225deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(315deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(135deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0)!important;
+	background-position:right top,left bottom,left top,right bottom!important;background-size:var(--t1) var(--t1),var(--t1) var(--t1),var(--t2) var(--t2),var(--t2) var(--t2)!important;
+	background-repeat:no-repeat!important;background-origin:border-box!important;
+	transition:--t1 .28s cubic-bezier(.2,.9,.1,1),--t2 .28s cubic-bezier(.2,.9,.1,1),background-color .2s,border-color .2s,color .2s,transform .2s}
+#menu button:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none}
+.btn{--ln:#ffffff40}.btn:hover,.btn.lime{--ln:var(--lime)}
+.glow-in,.glow:before{--cut:20px}.glow-in{background-color:#ffe03c}.glow:before{--ln:#fffad7cc;--lw:2px}
+@media(max-width:740px){.glow-in,.glow:before{--cut:18px}}
+@media(hover:hover){#menu:not(.open) button:hover, #menu:not(.open) button:hover:after, .btn:hover, .player button:hover .glow-in, .player button:hover .glow:before{--t1:0px;--t2:var(--cut,16px)}}
+#menu button:focus-visible:after, .btn:focus-visible, .player button:focus-visible .glow:before{--ln:#fff;--ln2:#071003;--lw:2px;--lw2:2px;border-color:#fff;outline:0;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #071003}
+@media(prefers-reduced-motion:reduce){#menu button, #menu button:after, .btn, .glow-in, .glow:before{transition:none}}
+@media(forced-colors:active){#menu button, #menu button:after, .btn, .glow-in, .glow:before{clip-path:none!important}#menu button:focus-visible:after, .btn:focus-visible, .player button:focus-visible .glow:before{outline:3px solid}}
+</style>
+<style>
+/* Turn on frames, cards, boxes and tags: same two cuts, without the hover swap. --box is the cut, --bl the line along it. */
+.badge,.player,.ideas,.scope,.beats figure,.tag,.uses div,.cta{border-radius:0!important;clip-path:polygon(0 0,calc(100% - var(--box)) 0,100% var(--box),100% 100%,var(--box) 100%,0 calc(100% - var(--box)))!important}
+.badge::after,.player::after,.ideas::after,.beats figure::after,.tag::after,.uses div::before,.cta::after{content:"";display:block;position:absolute;inset:-1px;z-index:3;width:auto;height:auto;border-radius:0;transform:none;pointer-events:none;background:linear-gradient(45deg,#0000 calc(50% - var(--bw,1px)),var(--bl,#ffffff30) 0) right top/var(--box) var(--box) no-repeat border-box,linear-gradient(225deg,#0000 calc(50% - var(--bw,1px)),var(--bl,#ffffff30) 0) left bottom/var(--box) var(--box) no-repeat border-box}
+.badge,.ideas,.beats figure,.tag,.cta{position:relative}
+.player{--box:32px}.cta{--box:36px;--bl:#5ce11580}.uses div{--box:26px}.ideas{--box:26px}
+.scope{--box:26px}.beats figure{--box:24px}.beats .scope{--box:18px}
+.badge{--box:10px;--bl:#5ce11580}.tag{--box:8px}.tag.c{--bl:#5ce11599}.tag.b{--bl:#f0a94b99}
+/* square while playing, so no player control is cut off */
+.player.on{clip-path:none!important}.player.on::after{display:none}
+
+@media(max-width:740px){.player,.cta{--box:22px}.scope{--box:18px}.beats .scope{--box:14px}.beats figure{--box:20px}}
+@media(forced-colors:active){.badge,.player,.ideas,.scope,.beats figure,.tag,.uses div,.cta{clip-path:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nustart-logo" viewBox="0 0 318.68 54.95"><g fill="var(--logo-ink, #fff)"><path d="M22.39,22.35v21.93h-6.92v-15.01c2.7-2.7,4.22-4.22,6.92-6.92ZM50.42,25.97v18.32h-6.92v-15.46l-6.48-6.48h-14.63v-6.92h17.49l10.54,10.54Z"/><path d="M66.27,37.36c-2.7-2.7-4.22-4.22-6.92-6.92v-15.01h6.92v21.93ZM94.29,15.43v18.32l-10.54,10.54h-17.49v-6.92h14.63s6.48-6.48,6.48-6.48v-15.46h6.92Z"/><path d="M103.5,37.36h26.77c-2.7,2.7-4.22,4.22-6.92,6.92h-19.85v-6.92ZM116.9,22.35l-5.05,5.05h26.44v9.96h-8.01v-3.04h-26.77v-8.35l10.54-10.54h24.41v6.92h-21.55Z"/><path d="M163.36,22.35h-8.32v15.01h-6.92V4.44h6.92v10.98h8.32s0,6.92,0,6.92ZM175.33,37.36v6.92h-13.34c-2.7-2.7-4.22-4.22-6.92-6.92h20.26Z"/><path d="M218.06,29.27v15.01h-6.92v-12.15l-12.15,12.15h-15.88v-18.32l10.54-10.54h17.49v6.92h0s-14.63,0-14.63,0l-6.48,6.48v8.54h6.1l15.01-15.01s4.22,4.21,6.92,6.92Z"/><path d="M233.51,22.35v21.93h-6.92v-15.01c2.7-2.7,4.22-4.22,6.92-6.92ZM260.61,25.97v4.89h-4.89l-8.51-8.51h-13.71v-6.92h16.57l10.54,10.54Z"/><path d="M284.11,22.35h-8.32v15.01h-6.92V4.44h6.92v10.98h8.32s0,6.92,0,6.92ZM296.08,37.36v6.92h-13.34c-2.7-2.7-4.22-4.22-6.92-6.92h20.26Z"/></g><path fill="var(--logo-dot, #5ce115)" d="M302.49,44.28v-6.92h6.92v6.92h-6.92Z"/></symbol></svg>
+
+<nav class="top" aria-label="Primary"><a href="/" aria-label="nustart. home"><svg class="logo" viewBox="0 0 318.68 54.95" role="img" aria-label="nustart."><use href="#nustart-logo"/></svg></a>
+<div id="menu">
+<button type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><span aria-hidden="true">Menu</span><span aria-hidden="true">Close</span></button>
+<div id="menu-panel">
+<div class="big">
+<a style="--i:0" href="/#proceso" data-seccion="proceso">How it works</a>
+<a style="--i:1" href="/#servicios" data-seccion="servicios">Services</a>
+<a style="--i:2" href="/#proyectos" data-seccion="proyectos">Projects</a>
+<a style="--i:3" href="/#pilares" data-seccion="pilares">Build a brief</a>
+<a style="--i:4" href="/#contacto" data-seccion="contacto">Contact</a>
+</div>
+<div class="small">
+<a style="--i:5" href="/in-this-twilight/">In This Twilight</a>
+<a style="--i:6" href="/going-forth-by-day/" aria-current="page">Going Forth By Day</a>
+<a style="--i:7" href="https://www.linkedin.com/in/raymond-velez-96aa4a172/" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a style="--i:8" href="mailto:hello@nustart.ai">Email</a>
+</div>
+</div>
+</div>
+</nav>
+
+<main id="top">
+<header class="hero"><div class="wrap">
+<div class="hero-head"><div><span class="badge"><i aria-hidden="true"></i>Case study · Playable game</span><h1 class="disp">Going Forth By Day.</h1></div>
+<p class="sub">Fly a ship with a human face through one night, from sunset to sunrise. It plays right here in your browser.</p></div>
+<div class="player" id="player"><button type="button" id="play" aria-label="Play Going Forth By Day"><span class="glow"><span class="glow-in"><span class="glow-label">Play the game</span><span class="glow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span></button><img src="/assets/img/forth/title.webp" alt="A ship with a pale human face floats before an arched gate, under a neon sign reading Going Forth By Day" width="1600" height="900" fetchpriority="high"></div>
+<div class="under"><p>Steer with the mouse, arrow keys or a finger. Hold click or Space to fire. Best with sound.</p><button class="btn fs" id="fs" type="button">Play full screen</button></div>
+<dl class="facts"><div><dt>12</dt><dd>Gates, one per hour</dd></div><div><dt>107</dt><dd>Suns to collect</dd></div><div><dt>1 min</dt><dd>Sunset to sunrise</dd></div><div><dt>1</dt><dd>HTML file</dd></div><div><dt>0</dt><dd>Installs</dd></div></dl>
+</div></header>
+
+<section class="blk" id="story"><div class="wrap"><div class="two">
+<div><span class="eyebrow">The story</span><h2 class="disp">Every night the sun has to find its way back.</h2>
+<blockquote>The sun went down, and you went with it.<br>In the dark, a ship opened its eyes.<br>It was wearing your face.</blockquote></div>
+<div><p class="lead">In ancient Egypt, the sun crossed the underworld each night by boat, through twelve hours of darkness, and was reborn at dawn. The collection we call the Book of the Dead had its own name: the Book of Coming Forth by Day.</p>
+<p class="lead">Here the boat is a spaceship, the underworld is a flooded tile tunnel lit in neon, and the hours are gates you fly through.</p>
+<figure><img class="scope" loading="lazy" decoding="async" width="1280" height="720" src="/assets/img/forth/face.webp" alt="The face-ship flying toward the viewer through neon arches over dark water"><figcaption>The face-ship in the tunnel. From the trailer.</figcaption></figure></div></div>
+<div class="ideas">
+<div><h3>The ship has a face</h3><p>You remember a face. It gives a one-minute game a character without a line of dialogue.</p></div>
+<div><h3>Time is the map</h3><p>There are no levels to pick. You always know how far you’ve come, because each gate is an hour of the night.</p></div>
+<div><h3>Light is the reward</h3><p>You collect suns, every gate turns from teal to gold behind you, and the way out is daylight.</p></div></div>
+</div></section>
+
+<section class="blk dark" id="night"><div class="wrap"><span class="eyebrow">The night</span><h2 class="disp">Twelve hours, one flight.</h2>
+<p class="lead">Each hour mixes its obstacles differently while the ship gets faster. Then the last hour empties out and lets you fly into the light.</p>
+<div class="night" id="gates"></div><div id="hour" aria-live="polite"></div>
+<div class="beats">
+<figure><img class="scope" loading="lazy" decoding="async" width="1280" height="720" src="/assets/img/forth/suns.webp" alt="The ship banks past a red-edged column toward glowing suns"><h3>Read the colours</h3><p>Anything edged in red hurts. Anything glowing gold is yours. Nobody needs a tutorial.</p></figure>
+<figure><img class="scope" loading="lazy" decoding="async" width="1280" height="720" src="/assets/img/forth/eyes.webp" alt="Stone eyes shatter ahead of the ship"><h3>Break the stone eyes</h3><p>Seventeen watch the tunnel. Shoot one and it becomes a sun.</p></figure>
+<figure><img class="scope" loading="lazy" decoding="async" width="1280" height="720" src="/assets/img/forth/dawn.webp" alt="The ship leaves the tunnel into a pink sunrise over the sea"><h3>Come out by day</h3><p>The tunnel opens onto the sea at sunrise, and the ship flies out over it.</p></figure></div>
+<p class="fiction">Stills from the trailer</p>
+</div></section>
+
+<section class="blk" id="process"><div class="wrap"><span class="eyebrow">Process</span><h2 class="disp">One ship. The whole world is made from its paint.</h2>
+<ol class="steps">
+<li><span class="n">1</span><h3>Start with the character</h3><p>Two licensed 3D models, a toy spaceship and a face mask, were combined and reworked into a single ship.</p><div class="tags"><span class="tag b">3D model</span></div></li>
+<li><span class="n">2</span><h3>Make it light enough for a phone</h3><p>The original model is 26 MB. The game’s version has under 1 MB of geometry plus compressed textures.</p><div class="tags"><span class="tag b">Optimisation</span></div></li>
+<li><span class="n">3</span><h3>Build the world from the ship</h3><p>The indigo gates, yellow trim, brown metal and wall tiles all reuse the ship’s own surfaces, so everything belongs together.</p><div class="tags"><span class="tag c">three.js</span></div></li>
+<li><span class="n">4</span><h3>Compose the sound in code</h3><p>The hum, the bass line and the rising notes as you collect suns are generated live. There isn’t one audio file.</p><div class="tags"><span class="tag c">Web Audio</span></div></li>
+<li><span class="n">5</span><h3>Pack it into one file</h3><p>Model, textures, fonts and code ship as one 4 MB HTML file that even works offline.</p><div class="tags"><span class="tag c">Single file</span></div></li></ol>
+<figure class="wide"><img class="scope" loading="lazy" decoding="async" width="1280" height="720" src="/assets/img/forth/play.webp" alt="The game in play: the ship flies between two stone eyes toward a yellow beam"><figcaption>The game itself, in the second hour.</figcaption></figure>
+</div></section>
+
+<section class="blk dark" id="craft"><div class="wrap"><span class="eyebrow">Craft</span><h2 class="disp">A minute long, so nothing gets to waste your time.</h2>
+<div class="craft"><div class="no"><h3>What we left out</h3><ul><li>App stores, accounts and installs</li><li>Tutorial screens</li><li>Level select and settings menus</li><li>Starting over every time you lose</li></ul></div>
+<div class="yes"><h3>What we did instead</h3><ul><li><strong>One line of instructions,</strong> shown while you’re already flying.</li><li><strong>Continue from the last gate</strong> you reached, with your suns.</li><li><strong>Pause by itself</strong> when you switch away.</li><li><strong>Less motion</strong> for people whose device asks for it.</li></ul></div></div>
+</div></section>
+
+<section class="blk" id="brand"><div class="wrap"><span class="eyebrow">For your brand</span><h2 class="disp">People skip ads. They play games.</h2>
+<p class="lead">A small game puts your product, character or story in someone’s hands. It opens from a link, a QR code or a post.</p>
+<div class="uses"><div><h3>A playable launch</h3><p>A one-minute game built around what you’re releasing, live on your site the day you announce it.</p></div>
+<div><h3>A character you keep</h3><p>One 3D mascot or product that can star in the game, the trailer, your socials and your website.</p></div>
+<div><h3>A game and its trailer</h3><p>The same world as a film and as something to play, so the campaign holds together.</p></div></div>
+<figure class="wide"><img class="scope" loading="lazy" decoding="async" width="1280" height="720" src="/assets/img/forth/saturn.webp" alt="The face-ship flies past Saturn’s rings"><figcaption>The same ship in its 60-second trailer.</figcaption></figure>
+<div class="cta" id="cta"><div><h2 class="disp">What should people play?</h2><p>Tell me what you’re launching. I’ll come back with a game idea, the look, and how long it would take.</p></div><div class="acts2"><a class="btn lime" href="/#contacto">Brief a game ↗</a></div></div>
+<div class="credits"><div><h4>Game</h4><p>Ray Velez · nustart.</p></div><div><h4>Ship hull</h4><p>Based on <a href="https://sketchfab.com/3d-models/toy-spaceship-8cc3efa1537a4f8bbbc477f847a44e74">Toy spaceship</a> by awerty8, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified</p></div><div><h4>Face</h4><p>Based on <a href="https://sketchfab.com/3d-models/face-mask-87044ee19e194cccaa387ff5bad257a6">Face Mask</a> by assetfactory, Sketchfab Standard License, modified</p></div><div><h4>Built with</h4><p>three.js (MIT), Josefin Sans (SIL OFL)</p></div></div>
+</div></section>
+</main>
+<footer><span>© nustart. · Going Forth By Day</span><a href="/">← Back to nustart.ai</a></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),pl=$('#player'),GAME='/going-forth-by-day/play/';
+// the game loads only when someone asks for it
+const start=()=>{let f=pl.querySelector('iframe');if(f)return f;
+ f=document.createElement('iframe');f.title='Going Forth By Day';f.allow='fullscreen; autoplay';f.src=GAME;
+ f.onload=()=>f.contentWindow.focus();pl.classList.add('on');pl.replaceChildren(f);return f};
+$('#play').onclick=start;
+// iPhones can't make a frame full screen, so they open the game on its own page
+$('#fs').onclick=()=>{if(!document.fullscreenEnabled){location.href=GAME;return}start().requestFullscreen().catch(()=>{location.href=GAME})};
+const H=[['First',3,'Two columns and the first stone eye. Room to learn the ship.'],['Second',4,'A low beam to climb over, two eyes, then a high beam to slip under.'],['Third',4,'A pair of columns to thread, and the first eye that moves.'],['Fourth',3,'Indigo doors with a narrow gap, plus an eye drifting in two directions.'],['Fifth',5,'Three moving eyes in a row, then a beam and a column.'],['Sixth',5,'The first doors that slide, a pair of columns and two moving eyes.'],['Seventh',4,'A beam that rises and falls, a moving eye and a tight pair of columns.'],['Eighth',4,'Three narrow doors, each on a different side, with an eye between them.'],['Ninth',6,'Columns, a pair of eyes and another moving beam.'],['Tenth',4,'Two sets of sliding doors, a high beam and a fast eye.'],['Eleventh',7,'The hardest hour: four columns, two eyes and one last sliding door.'],['Twelfth',0,'Nothing in the way. Nine suns lead out to the sea and the sunrise.']];
+const G=$('#gates');G.innerHTML=H.map((h,i)=>`<button type="button" class="gate" aria-label="${h[0]} hour, ${h[1]} obstacles"><i style="height:${14+h[1]*11}%"></i>${i+1}</button>`).join('');
+const pick=n=>{[...G.children].forEach((b,i)=>{b.classList.toggle('lit',i<=n);b.setAttribute('aria-pressed',i===n)});$('#hour').innerHTML=`<h3>${H[n][0]} hour</h3><p>${H[n][2]}</p>`};
+[...G.children].forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+})();
+</script>
+<script>
+/* site menu */
+(function(){
+	var m=document.getElementById('menu'),b=m.querySelector('button'),p=document.getElementById('menu-panel');
+	function set(open){m.classList.toggle('open',open);b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Close menu':'Open menu')}
+	b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+	p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+	document.addEventListener('pointerdown',function(e){if(!m.contains(e.target))set(false)});
+	document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
+	m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))set(false)});
+})();
+</script>
+</body>
+</html>

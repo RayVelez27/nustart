@@ -22,9 +22,26 @@ small{display:block;font:500 12px/1 ui-monospace,Menlo,Consolas,monospace;letter
 h1{margin:0 0 16px;font:700 clamp(36px,7vw,56px)/1.05 space-grotesk,inter,sans-serif;letter-spacing:-.02em}
 h1 b{color:#5ce115}
 p{margin:0 0 32px;color:#a1a1aa}
-a.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:#9dff6a;color:#0a0a0b;font-weight:600;text-decoration:none}
+a.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;background:#9dff6a;color:#0a0a0b;font-weight:600;text-decoration:none}
 a.btn:hover{background:#b8ff8f}
 a:focus-visible{outline:2px solid #5ce115;outline-offset:4px}
+</style>
+<style>
+/* Turn: the button and field shape, from the n and u in the logo. --t1 cuts top right and bottom left, --t2 the other two;
+   buttons swap them on hover. --cut sets the size. --ln is the outline colour, also drawn along the cuts, where a border can't go. */
+@property --t1{syntax:"<length>";inherits:false;initial-value:0px}
+@property --t2{syntax:"<length>";inherits:false;initial-value:0px}
+a.btn{--t1:var(--cut,16px);--t2:0px;border-radius:0!important;
+	clip-path:polygon(var(--t2) 0,calc(100% - var(--t1)) 0,100% var(--t1),100% calc(100% - var(--t2)),calc(100% - var(--t2)) 100%,var(--t1) 100%,0 calc(100% - var(--t1)),0 var(--t2))!important;
+	background-image:linear-gradient(45deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(225deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(315deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(135deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0)!important;
+	background-position:right top,left bottom,left top,right bottom!important;background-size:var(--t1) var(--t1),var(--t1) var(--t1),var(--t2) var(--t2),var(--t2) var(--t2)!important;
+	background-repeat:no-repeat!important;background-origin:border-box!important;
+	transition:--t1 .28s cubic-bezier(.2,.9,.1,1),--t2 .28s cubic-bezier(.2,.9,.1,1),background-color .2s,border-color .2s,color .2s,transform .2s}
+a.btn{--cut:18px}
+@media(hover:hover){a.btn:hover{--t1:0px;--t2:var(--cut,16px)}}
+a.btn:focus-visible{--ln:#fff;--ln2:#071003;--lw:2px;--lw2:2px;border-color:#fff;outline:0;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #071003}
+@media(prefers-reduced-motion:reduce){a.btn{transition:none}}
+@media(forced-colors:active){a.btn{clip-path:none!important}a.btn:focus-visible{outline:3px solid}}
 </style>
 </head>
 <body>

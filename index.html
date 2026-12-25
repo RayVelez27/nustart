@@ -93,22 +93,20 @@ a{color:inherit}
 
 /* ---------- Nav ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-	padding:20px 36px;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solido{background:rgba(10,10,11,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-color:var(--line)}
+	padding:20px 36px}
 .marca{display:flex;align-items:center;gap:16px;text-decoration:none;justify-self:start}
 .marca svg{width:44px;height:30px}
 .marca span{font-family:var(--mono);font-size:14px;letter-spacing:.5em;text-transform:uppercase;font-weight:500}
 .marca small{display:block;font-size:9px;letter-spacing:.32em;color:var(--dim);margin-top:5px;font-weight:400}
-.nav-centro{position:relative;padding:10px 34px}
-.nav-centro::before,.nav-centro::after{content:"";position:absolute;top:0;bottom:0;width:8px;border:1px solid var(--amber-line)}
-.nav-centro::before{left:0;border-right:none}
-.nav-centro::after{right:0;border-left:none}
-nav ul{display:flex;gap:38px;list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
-nav ul a{position:relative;text-decoration:none;color:var(--soft);transition:color .2s}
-nav ul a:hover,nav ul a.activo{color:var(--ink)}
-nav ul a.activo::before{content:"";position:absolute;left:-16px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
-	background:var(--amber);box-shadow:0 0 10px var(--amber)}
-nav > .btn{justify-self:end}
+
+
+
+
+
+
+
+
+
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;
 	font-weight:500;text-transform:uppercase;text-decoration:none;padding:15px 22px;border:1px solid var(--amber);color:var(--amber);
@@ -336,14 +334,11 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,58px);l
 form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 form .ancho{grid-column:1/-1}
 form label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
-form input,form select,form textarea{width:100%;background:rgba(0,0,0,.55);border:1px solid var(--line-strong);color:var(--ink);
+form input,form textarea{width:100%;background:rgba(0,0,0,.55);border:1px solid var(--line-strong);color:var(--ink);
 	font-family:var(--sans);font-size:15px;padding:12px 13px;outline:none;letter-spacing:0;text-transform:none}
 form input::placeholder,form textarea::placeholder{color:var(--faint)}
-form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--amber) 50%),linear-gradient(135deg,var(--amber) 50%,transparent 50%);
-	background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
-form select option{background:#111}
 form textarea{min-height:110px;resize:vertical}
-form input:focus,form select:focus,form textarea:focus{border-color:var(--amber)}
+form input:focus,form textarea:focus{border-color:var(--amber)}
 .confirmado{display:none;grid-column:1/-1;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase;line-height:1.8}
 
 .marca-gigante{margin:72px 0 0;text-align:center;white-space:nowrap;overflow:hidden;font-family:var(--display);font-weight:700;
@@ -414,7 +409,7 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--amber)
 	box-shadow:inset 0 -18px 28px 0 rgb(var(--accent) / .18),0 30px 70px -24px rgba(0,0,0,.8)}
 .servicio::after{border-radius:16px 16px 0 0;left:16px;right:16px;width:auto;transform:scaleX(0);transform-origin:left;transition:transform .4s}
 .servicio:hover::after{width:auto;transform:scaleX(1)}
-form input,form select,form textarea{border-radius:10px}
+form input,form textarea{border-radius:10px}
 #panel .toggles button{border-radius:8px}
 
 .aparecer{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
@@ -430,7 +425,7 @@ form input,form select,form textarea{border-radius:10px}
 }
 @media (max-width:1100px){
 	nav{grid-template-columns:1fr auto}
-	.nav-centro{display:none}
+
 	#datos{display:none}
 	.estado-sis .lema{display:none}
 }
@@ -447,7 +442,7 @@ form input,form select,form textarea{border-radius:10px}
 }
 @media (max-width:640px){
 	nav{padding:14px 16px}
-	nav > .btn{display:none}
+
 	.marca span{font-size:12px;letter-spacing:.38em}
 	section{padding:72px 16px}
 	.hero{padding:110px 20px 120px;justify-content:flex-end}
@@ -672,16 +667,13 @@ h3,.servicio h3,.pasos h3,.orbita h3,.nave h3,.servicio.ancha h3,.servicio.banda
 .btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px rgb(var(--accent) / .8)}
 
 /* nav: segmented pill */
-nav.solido{background:rgba(10,10,11,.72);border-color:var(--line)}
-.nav-centro{padding:5px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
-	box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.05);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.nav-centro::before,.nav-centro::after{display:none}
-nav ul{gap:2px;font:500 13.5px/1 var(--sans);letter-spacing:-.01em;text-transform:none}
-nav ul a{display:block;padding:10px 16px;border-radius:10px;color:var(--dim);transition:color .35s var(--ease),background .5s var(--ease),box-shadow .5s var(--ease)}
-nav ul a.activo{color:#fff;background:linear-gradient(180deg,rgb(var(--accent) / .22),rgb(var(--accent) / .08));
-	box-shadow:inset 0 0 0 1px rgb(var(--accent) / .45),inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px -8px rgb(var(--accent) / .55)}
-nav ul a.activo::before{display:none}
-nav > .btn{padding:12px 18px}
+
+
+
+
+
+
+
 
 /* hero details */
 #datos{font-family:var(--mono);letter-spacing:.12em}
@@ -743,8 +735,8 @@ nav > .btn{padding:12px 18px}
 
 /* forms & footer */
 .intake{border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.05),0 30px 60px -30px rgba(0,0,0,.8);border:none}
-form input,form select,form textarea{background:rgba(255,255,255,.03);border:1px solid var(--line-strong);font-family:var(--sans);letter-spacing:-.005em}
-form input:focus,form select:focus,form textarea:focus{border-color:rgb(var(--accent));box-shadow:0 0 0 3px rgb(var(--accent) / .18)}
+form input,form textarea{background:rgba(255,255,255,.03);border:1px solid var(--line-strong);font-family:var(--sans);letter-spacing:-.005em}
+form input:focus,form textarea:focus{border-color:rgb(var(--accent));box-shadow:0 0 0 3px rgb(var(--accent) / .18)}
 form label{font-family:var(--mono)}
 .estado-mini{border-color:var(--line-strong);color:var(--dim)}
 .pulso{background:rgb(var(--accent))}
@@ -933,7 +925,7 @@ body{font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:0;col
 .cabecera,.cifras,.pasos,.orbita,.cierre-panel,.intake,.servicio,.retrato,#panel{--c:var(--cut-lg);
 	clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%)}
 .cierre-panel,.retrato{--c:var(--cut-xl)}
-.btn,.girar,.linea-directa,.estado-sis .caja,form input,form select,form textarea,.avatar-r,.flecha{--c:var(--cut-sm);
+.btn,.girar,.linea-directa,.estado-sis .caja,form input,form textarea,.avatar-r,.flecha{--c:var(--cut-sm);
 	clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%)}
 
 
@@ -982,23 +974,22 @@ h3,.servicio h3,.pasos h3,.orbita h3,.etapas h3,.servicio.ancha h3,.servicio.ban
 	transition:background .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease),transform .12s}
 .btn:active{transform:translateY(1px)}
 .btn:hover,.btn.fantasma:hover{background:transparent;color:var(--signal-400);box-shadow:inset 0 0 0 1px var(--signal-500)}
-.btn.lleno,nav > .btn{background:var(--signal-500);color:var(--ink-950);box-shadow:none}
-.btn.lleno:hover,nav > .btn:hover{background:var(--signal-400);color:var(--ink-950);box-shadow:none}
+.btn.lleno{background:var(--signal-500);color:var(--ink-950);box-shadow:none}
+.btn.lleno:hover{background:var(--signal-400);color:var(--ink-950);box-shadow:none}
 .btn.fantasma{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--line-strong);-webkit-backdrop-filter:none;backdrop-filter:none}
 .hero-ctas .btn{height:56px;padding:0 28px;font-size:16px;min-width:0;border-radius:0}
 .hero-ctas .btn.fantasma{background:rgba(10,10,11,.6)}
-nav > .btn{height:36px;padding:0 14px;font-size:13px}
+
 .btn:focus-visible,nav a:focus-visible,button:focus-visible,.insignia-ico:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(92,225,21,.35)}
 
 /* nav: 64px bar, logo, plain links, Signal for the active one */
 nav{height:64px;padding:0 24px}
-nav.solido{background:rgba(10,10,11,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:var(--line)}
 .logo-ns{display:block;height:22px;width:auto}
-.nav-centro{padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-nav ul{gap:2px;font:500 13px/1 var(--sans)}
-nav ul a,nav ul a.activo{position:relative;padding:8px 10px;border-radius:0;background:none!important;box-shadow:none!important;color:var(--ink-400)}
-nav ul a:hover,nav ul a.activo{color:#fff}
-nav ul a.activo::after{content:"";position:absolute;left:10px;bottom:-2px;width:6px;height:6px;background:var(--signal-500)}
+
+
+
+
+
 
 /* hero furniture */
 #datos{font-family:var(--mono);color:var(--ink-400)}
@@ -1088,11 +1079,10 @@ nav ul a.activo::after{content:"";position:absolute;left:10px;bottom:-2px;width:
 .intake{background:var(--ink-900)!important}
 .intake-cabeza{border-color:var(--line)}
 .intake-cabeza b{color:var(--signal-400)}
-form input,form select,form textarea{height:44px;border-radius:0;background:var(--ink-950);border:1px solid var(--line-strong);color:#fff;font:15px var(--sans)}
+form input,form textarea{height:44px;border-radius:0;background:var(--ink-950);border:1px solid var(--line-strong);color:#fff;font:15px var(--sans)}
 form textarea{height:auto;min-height:110px;padding-top:12px}
 form input::placeholder,form textarea::placeholder{color:var(--ink-500)}
-form input:focus,form select:focus,form textarea:focus{border-color:var(--signal-500);box-shadow:0 0 0 3px rgba(92,225,21,.18)}
-form select{background-image:linear-gradient(45deg,transparent 50%,var(--signal-500) 50%),linear-gradient(135deg,var(--signal-500) 50%,transparent 50%)}
+form input:focus,form textarea:focus{border-color:var(--signal-500);box-shadow:0 0 0 3px rgba(92,225,21,.18)}
 .btn.enviar{height:56px;font-size:16px;border-radius:0}
 .confirmado{color:var(--signal-400);font-family:var(--mono)}
 .marca-gigante{background:none!important;-webkit-text-stroke:0;color:inherit;font-size:inherit!important;line-height:0;overflow:visible;
@@ -1107,7 +1097,6 @@ form select{background-image:linear-gradient(45deg,transparent 50%,var(--signal-
 @media (prefers-reduced-motion:reduce){.blink,.pulso,.estado-sis .caja::before{animation:none}}
 .marca .logo-ns{width:139px;height:24px}
 .cierre-marca .marca .logo-ns{width:104px;height:18px}
-form select{background-color:var(--ink-950);background-size:5px 5px,5px 5px;background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-repeat:no-repeat}
 
 
 
@@ -1483,13 +1472,12 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 */:root{--display:space-grotesk,Arial,sans-serif;--sans:inter,Arial,sans-serif;--signal-500:#9aff70;--signal-400:#bcff96;--accent:154 255 112;--g:5.4vw}
 body{background:#060706;font-family:var(--sans)}
-nav#nav{height:84px;padding:0 var(--g);border-bottom:1px solid #ffffff18;background:#06070670;backdrop-filter:blur(20px)}
-nav#nav.solido{background:#060706ed}
-nav ul{gap:1.6vw}nav ul a{color:#ccc}
-nav ul a.activo::after{display:none}
-nav#nav>.btn,.hero-ctas .btn,.btn.enviar{clip-path:none;border-radius:100px;font-family:var(--sans);letter-spacing:-.025em;font-weight:400;text-transform:none}
-nav#nav>.btn{height:41px;padding:0 19px;background:#fafbf5;color:#080908}
-nav#nav>.btn:hover{background:var(--signal-500)}
+nav#nav{height:84px;padding:0 var(--g)}
+
+
+.hero-ctas .btn,.btn.enviar{clip-path:none;border-radius:100px;font-family:var(--sans);letter-spacing:-.025em;font-weight:400;text-transform:none}
+
+
 .hero{background:#060706;overflow:hidden;padding:136px var(--g) 125px;isolation:isolate;justify-content:center}
 .hero::before,.hero::after,.rasgos,#datos,.radar,.pie-hero{display:none!important}
 .hero .field{position:absolute;left:74%;top:50%;width:min(69vw,103svh);aspect-ratio:1;transform:translate(-50%,-50%);transition:translate 1.4s ease-out;mix-blend-mode:screen;z-index:0}
@@ -1506,26 +1494,26 @@ nav#nav>.btn:hover{background:var(--signal-500)}
 .hero-ctas .btn{height:53px;font-size:15px;padding:0 24px;width:auto;gap:16px}
 .hero-ctas .btn.fantasma{background:transparent;box-shadow:inset 0 0 0 1px #ffffff40}
 .hero-ctas .btn:hover{transform:translateY(-3px)}
-.hero .rail{position:absolute;bottom:0;left:var(--g);right:var(--g);display:flex;align-items:center;justify-content:space-between;height:76px;border-top:1px solid #ffffff26;pointer-events:auto}
-.rail,.rail button,.rail a{color:#acb1a9;font:11px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.hero .rail{position:absolute;bottom:0;left:var(--g);right:var(--g);display:flex;align-items:center;justify-content:flex-end;height:76px;pointer-events:auto}
+.rail button,.explora{color:#acb1a9;font:11px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase}
 .rail button{cursor:pointer;background:none;border:none;padding:12px 0;white-space:pre}
-.rail a:hover,.rail button:hover{color:var(--signal-500)}
+.explora:hover,.rail button:hover{color:var(--signal-500)}
 section h2,.cierre-titulo{font-family:inter,sans-serif;font-weight:400;letter-spacing:-.065em;line-height:1.04}
 section h2{font-size:clamp(38px,5vw,84px);max-width:16ch;text-wrap:balance}
 section .intro{max-width:55ch;letter-spacing:-.018em}
-.servicio,form input,form select,form textarea,.linea-directa{clip-path:none!important;border-radius:14px!important}
+.linea-directa{clip-path:none!important;border-radius:14px!important}
 .servicio{background:#101210!important;border-color:#ffffff20!important}
 .rotulo::before{border-radius:50%}
 section,footer#contacto{scroll-margin-top:78px}
 @media(max-width:950px){
-nav#nav .nav-centro{display:none}
+
 .hero-ctas .btn{font-size:14px;padding:0 17px;gap:10px}
 .hero .field{left:76%}
 }
 @media(max-width:740px){
 :root{--g:6vw}
 nav#nav{height:65px}
-nav#nav>.btn{font-size:12px;height:36px;padding:0 13px;gap:5px}
+
 nav#nav .logo-ns{width:clamp(94px,28vw,124px);height:auto}
 .hero{padding:103px var(--g) calc(78vw + 50px);justify-content:flex-start;min-height:0}
 .hero .field{width:110vw;top:auto;bottom:calc(53px - 15vw);left:50%;transform:translateX(-50%)}
@@ -1534,10 +1522,10 @@ nav#nav .logo-ns{width:clamp(94px,28vw,124px);height:auto}
 .hero-copia p{margin-top:20px;max-width:100%;font-size:16px}
 .hero-ctas{margin-top:24px;gap:9px;flex-wrap:nowrap}
 .hero-ctas .btn{font-size:clamp(12px,3.45vw,15px);height:48px;gap:7px;flex:auto;padding:0 7px;white-space:nowrap}
-.hero .rail{height:56px}.rail span{display:none}.rail a,.rail button{font-size:10px}
+.hero .rail{height:56px}.rail button,.explora{font-size:10px}
 }
 @media(max-width:360px){.hero-ctas .btn svg{display:none}}
-nav#nav>.btn{display:inline-flex;justify-self:end}@media(max-width:950px){nav#nav{display:flex;justify-content:space-between}}.hero h1{text-shadow:none} .hero .rail a{pointer-events:auto}
+@media(max-width:950px){nav#nav{display:flex;justify-content:space-between}}.hero h1{text-shadow:none}
 
 /* ---------- pillar cards: painted faces matching the reference artwork ---------- */
 
@@ -1753,56 +1741,7 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 @keyframes rimSweep{0%,12%{mask-position:30% 0;opacity:0}45%,55%{opacity:.96}88%,100%{mask-position:70% 0;opacity:0}}
 .ns-horizon.rest::before,.ns-horizon.rest i,.ns-horizon.rest b{animation-play-state:paused}
 
-/* ---- intake dropdowns: custom listbox over the native select ---- */
-.ns-select{position:relative;min-width:0}
 .intake > div{min-width:0}
-.ns-trigger{min-width:0}
-.ns-select select{position:absolute!important;inset:auto auto 0 0!important;width:1px!important;height:1px!important;
-	padding:0!important;border:0!important;opacity:0!important;pointer-events:none!important}
-.ns-trigger{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 14px 0 16px;border-radius:14px;
-	background:var(--ink-950);border:1px solid var(--line-strong);color:#fff;font:15px var(--sans);letter-spacing:-.005em;
-	text-align:left;cursor:pointer;transition:border-color .18s,box-shadow .18s,background-color .18s}
-.ns-trigger:hover{border-color:rgba(255,255,255,.28);background:#0e0f10}
-.ns-trigger:focus-visible{outline:none;border-color:var(--signal-500);box-shadow:0 0 0 3px rgba(92,225,21,.18)}
-.ns-trigger[aria-expanded="true"]{border-color:var(--signal-500);box-shadow:0 0 0 3px rgba(92,225,21,.18)}
-.ns-trigger[aria-invalid="true"]{border-color:#ff4d4f}
-.ns-trigger .ns-valor{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ns-trigger .ns-chev{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;
-	background:rgba(255,255,255,.04);border:1px solid var(--line);transition:transform .2s,border-color .2s,background-color .2s}
-.ns-trigger .ns-chev svg{width:10px;height:10px;fill:none;stroke:var(--signal-500);stroke-width:1.6;stroke-linecap:square}
-.ns-trigger[aria-expanded="true"] .ns-chev{transform:rotate(180deg);border-color:rgba(92,225,21,.35);background:rgba(92,225,21,.08)}
-
-.ns-lista{position:fixed;z-index:1000;margin:0;padding:6px;list-style:none;max-height:min(360px,calc(100vh - 32px));overflow-y:auto;
-	background:var(--ink-900);border:1px solid var(--line-strong);border-radius:14px;
-	box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 28px 60px -18px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4);
-	opacity:0;transform:translateY(-4px);transform-origin:top;pointer-events:none;transition:opacity .14s ease,transform .14s ease;overscroll-behavior:contain}
-.ns-lista::-webkit-scrollbar{width:10px}
-.ns-lista::-webkit-scrollbar-track{background:transparent;margin:8px}
-.ns-lista::-webkit-scrollbar-thumb{background:var(--ink-700);border-radius:10px;border:3px solid var(--ink-900)}
-.ns-lista::-webkit-scrollbar-thumb:hover{background:var(--ink-600)}
-.ns-lista::-webkit-scrollbar-button{display:none}
-@supports not selector(::-webkit-scrollbar){.ns-lista{scrollbar-width:thin;scrollbar-color:var(--ink-700) transparent}}
-.ns-lista.arriba{transform:translateY(4px);transform-origin:bottom}
-.ns-lista.abierta{opacity:1;transform:none;pointer-events:auto}
-.ns-lista:focus{outline:none}
-.ns-lista .ns-cabeza{display:flex;align-items:center;gap:10px;padding:8px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);
-	font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)}
-.ns-lista .ns-cabeza::before{content:"";width:6px;height:6px;background:var(--signal-500);box-shadow:0 0 8px rgba(92,225,21,.6)}
-.ns-lista .ns-cabeza b{margin-left:auto;font-weight:400;color:var(--ink-500)}
-.ns-opcion{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:9px;cursor:pointer;
-	font:15px/1.3 var(--sans);letter-spacing:-.005em;color:var(--ink-200);transition:background-color .12s,color .12s}
-.ns-opcion .ns-num{flex:none;width:20px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-500);transition:color .12s}
-.ns-opcion .ns-txt{flex:1;min-width:0}
-.ns-opcion .ns-marca{flex:none;width:8px;height:8px;background:var(--signal-500);box-shadow:0 0 10px rgba(92,225,21,.7);opacity:0;transform:scale(.4);transition:opacity .15s,transform .15s}
-.ns-opcion.activa{background:rgba(255,255,255,.05);color:#fff}
-.ns-opcion.activa .ns-num{color:var(--ink-300)}
-.ns-opcion[aria-selected="true"]{color:#fff;background:rgba(92,225,21,.08)}
-.ns-opcion[aria-selected="true"].activa{background:rgba(92,225,21,.13)}
-.ns-opcion[aria-selected="true"] .ns-num{color:var(--signal-500)}
-.ns-opcion[aria-selected="true"] .ns-marca{opacity:1;transform:none}
-.ns-opcion.extra .ns-txt::after{content:"From cards";margin-left:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;
-	text-transform:uppercase;color:var(--signal-500);border:1px solid rgba(92,225,21,.3);padding:2px 6px;border-radius:5px;vertical-align:2px}
-@media (prefers-reduced-motion:reduce){.ns-lista,.ns-trigger,.ns-trigger .ns-chev,.ns-opcion,.ns-opcion .ns-marca{transition:none}}
 </style><style>
 #proyectos{position:relative;padding:clamp(68px,8vw,148px) var(--g);background:#0c0e0d;border-block:1px solid #ffffff17;color:#fafbf6;overflow:hidden}
 .proj-wrap{max-width:1390px;margin:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
@@ -1857,6 +1796,8 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 .proj-play span{display:flex;align-items:center;gap:11px;padding:13px 20px 13px 15px;border-radius:99px;background:#fafbf6;color:#060706;font:700 14px inter,sans-serif;box-shadow:0 14px 40px #000a;transition:transform .25s}
 .proj-play span:before{content:"";border-left:11px solid #060706;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:5px}
 .proj-cine:hover .proj-play span{transform:scale(1.05)}
+.proj-game{box-shadow:0 40px 90px -30px #000,0 0 120px -40px #19c9c088;transform:perspective(1600px) rotateY(-7deg) rotateX(2deg)}
+.proj-game img{aspect-ratio:16/9}
 .proj-amber i{background:#f0a94b;box-shadow:0 0 8px #f0a94b}
 @media(max-width:900px){.proj-head{max-width:620px}.proj-flip{grid-template-columns:1fr}.proj-flip .proj-copy{order:0}.proj-cine{transform:none}.proj-three{grid-template-columns:1fr;row-gap:14px}}
 @media(prefers-reduced-motion:reduce){.proj-cine,.proj-cine img{transform:none!important;transition:none}}
@@ -1905,6 +1846,130 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 @media(min-width:1001px){#pilares .folders{justify-content:space-between}#pilares .fcard{flex:1 1 0;min-width:0;width:auto;height:auto;aspect-ratio:3/4;container-type:inline-size;--u:calc(100cqw/300)}}
 #servicios,#pilares,#contacto.cierre{padding-left:var(--g);padding-right:var(--g)}
 </style>
+<style>
+/* site menu: a pill that opens into a panel. The same block is used on every page. */
+#menu,#menu *{box-sizing:border-box}
+nav:has(#menu){pointer-events:none}nav:has(#menu)>*{pointer-events:auto}
+#menu{position:relative;--in:cubic-bezier(.76,0,.24,1)}
+#menu button{all:unset;box-sizing:border-box;position:relative;z-index:2;display:block;width:104px;height:44px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#menu button span{display:grid;place-items:center;height:44px;font:600 14px/1 inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:#fafbf5;color:#080908;transition:transform .5s var(--in)}
+#menu button span+span{background:#5ce115;color:#071003}
+#menu button:hover span:first-child{background:#5ce115}
+#menu button:hover span+span{background:#a1ff76}
+#menu.open button span{transform:translateY(-100%)}
+#menu-panel{position:absolute;z-index:1;top:-8px;right:-8px;width:min(430px,calc(100vw - 2*var(--g,24px) + 16px));max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;padding:84px 32px 30px;background:linear-gradient(45deg,#0000 calc(50% - 1px),#ffffff40 0) right top/22px 22px no-repeat,linear-gradient(225deg,#0000 calc(50% - 1px),#ffffff40 0) left bottom/22px 22px no-repeat,#101210;box-shadow:inset 0 0 0 1px #ffffff24;visibility:hidden;clip-path:polygon(calc(100% - 112px) 8px,calc(calc(100% - 8px) - 16px) 8px,calc(100% - 8px) calc(8px + 16px),calc(100% - 8px) 52px,calc(calc(100% - 112px) + 16px) 52px,calc(100% - 112px) calc(52px - 16px));transition:clip-path .6s var(--in),visibility 0s .6s}
+#menu.open #menu-panel{visibility:visible;clip-path:polygon(0px 0px,calc(100% - 22px) 0px,100% calc(0px + 22px),100% 100%,calc(0px + 22px) 100%,0px calc(100% - 22px));transition:clip-path .6s var(--in),visibility 0s}
+#menu-panel a{display:block;color:#fafbf6;text-decoration:none;opacity:0;transform:translateY(22px);transition:color .2s,opacity .2s,transform .2s}
+#menu.open #menu-panel a{opacity:1;transform:none;transition:color .2s,opacity .5s calc(.22s + var(--i)*.05s),transform .6s cubic-bezier(.2,.7,.2,1) calc(.22s + var(--i)*.05s)}
+#menu-panel .big a{padding:8px 0;font:400 clamp(26px,7.4vw,36px)/1.15 "nustart display",inter,sans-serif;letter-spacing:0}
+#menu-panel .small{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:22px;padding-top:16px;border-top:1px solid #ffffff1f}
+#menu-panel .small a{padding:11px 0;font:400 15px/1.35 inter,system-ui,sans-serif;letter-spacing:-.01em;color:#c9cdc6}
+#menu-panel a:hover,#menu-panel a.activo,#menu-panel a[aria-current]{color:#a1ff76}
+#menu-panel a:focus-visible{outline:2px solid #a1ff76;outline-offset:2px;border-radius:6px;box-shadow:none}
+@media(max-width:480px){#menu-panel{padding-inline:26px}}
+@media(prefers-reduced-motion:reduce){#menu *,#menu.open #menu-panel,#menu.open #menu-panel a{transition:none!important}}
+nav#nav{display:flex;justify-content:space-between}
+</style>
+<style>
+/* hero email field, adapted from Uiverse.io by Lakshay-art: stacked, blurred conic gradients that turn on hover and focus */
+.hero-ctas{align-items:flex-start}
+.hf{display:block;position:relative;width:348px;flex:none}
+.hf-box{position:relative;height:56px;isolation:isolate}
+.hf-box>i{position:absolute;z-index:-1;pointer-events:none}
+/* the cut sits on an inner layer so the blur outside it stays soft */
+.hf-box>i b{position:absolute;inset:0;overflow:hidden}
+.hf-box>i b:before,.hf-ring:before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%) rotate(var(--a));transition:transform 2s}
+.hf-glow{inset:-26px -18px;filter:blur(28px);opacity:.5;--a:60deg}
+.hf-glow b:before{background:conic-gradient(#0000,#5ce115 5%,#0000 38%,#0000 50%,#97ee5e 60%,#0000 87%)}
+.hf-dark{inset:-4px;filter:blur(3px);--a:82deg}
+.hf-dark b:before{background:conic-gradient(#0000,#275d14,#0000 10%,#0000 50%,#368b0f,#0000 60%)}
+.hf-light{inset:-3px;filter:blur(2px);--a:83deg}
+.hf-light b:before{background:conic-gradient(#0000 0%,#bef698,#0000 8%,#0000 50%,#ddfbc9,#0000 58%)}
+.hf-edge{inset:-1.5px;filter:blur(.5px);--a:70deg}
+.hf-edge b:before{background:conic-gradient(#2a2b30,#5ce115 5%,#2a2b30 14%,#2a2b30 50%,#97ee5e 60%,#2a2b30 64%)}
+.hf-box:hover>i b:before{transform:translate(-50%,-50%) rotate(calc(var(--a) - 180deg))}
+.hf-box:focus-within>i b:before{transform:translate(-50%,-50%) rotate(calc(var(--a) + 360deg));transition-duration:4s}
+.hf-main{position:relative;height:100%}
+.hf-main .hf-input{display:block;width:100%;height:100%;padding:0 62px 0 52px;border:0;background:#080a08;color:#fff;font:16px/1 inter,system-ui,sans-serif;letter-spacing:-.015em;box-shadow:none;outline:none}
+.hf-main .hf-input:focus{border:0;box-shadow:none}
+.hf-main .hf-input::placeholder{color:#a9afa6;opacity:1}
+.hf-main .hf-input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:inset 0 0 0 99px #080a08;caret-color:#fff}
+.hf-mail{position:absolute;left:18px;top:17px;width:22px;height:22px;fill:none;stroke:#97ee5e;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.hf-ring{position:absolute;right:7px;top:7px;width:42px;height:42px;overflow:hidden;--a:90deg}
+.hf-ring:before{width:120px;height:120px;background:conic-gradient(#0000,#97ee5e,#0000 50%,#0000 50%,#97ee5e,#0000);animation:hfTurn 4s linear infinite}
+.field.still~.hero-copia .hf-ring:before{animation-play-state:paused}
+@keyframes hfTurn{to{transform:translate(-50%,-50%) rotate(450deg)}}
+.hf-main button{all:unset;box-sizing:border-box;position:absolute;right:8px;top:8px;width:40px;height:40px;display:grid;place-items:center;isolation:isolate;cursor:pointer}
+.hf-main button:after{content:"";position:absolute;inset:0;z-index:-1;background-color:#12200c}
+.hf-main button:before{content:"";position:absolute;inset:-6px}
+.hf-main button svg{display:block;width:17px;height:17px;fill:none;stroke:#bef698;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hf-main button:hover:after{background-color:#5ce115}.hf-main button:hover svg{stroke:#071003}
+.hf-main button[disabled]{opacity:.5;cursor:default}
+.hero-copia .hf-msg{margin:14px 0 0;max-width:none;font:400 14px/1.45 inter,system-ui,sans-serif;letter-spacing:-.01em;color:#bef698}
+.hero-copia .hf-msg:empty{display:none}
+.hero-copia .hf-msg.bad{color:#ff8a80}
+.explora{display:inline-block;margin-top:18px;padding:10px 0;text-decoration:none;pointer-events:auto}
+.explora:focus-visible{outline:2px solid #a1ff76;outline-offset:4px;border-radius:4px}
+@media(max-width:740px){.hero-ctas{flex-direction:column;align-items:stretch}.hf{width:100%}}
+@media(prefers-reduced-motion:reduce){.hf-box b:before,.hf-box:focus-within>i b:before,.hf-ring:before{transition:none;animation:none}}
+</style>
+<style>
+/* Turn: the button and field shape, from the n and u in the logo. --t1 cuts top right and bottom left, --t2 the other two;
+   buttons swap them on hover. --cut sets the size. --ln is the outline colour, also drawn along the cuts, where a border can't go. */
+@property --t1{syntax:"<length>";inherits:false;initial-value:0px}
+@property --t2{syntax:"<length>";inherits:false;initial-value:0px}
+#menu button, #menu button:after, #formulario input, #formulario textarea, #contacto .btn.enviar, #pilares .nsBuild, .proj-cta a, .ray-layout .ray-in, .proj-play span, .hf-main .hf-input, .hf-main button:after, .hf-ring, .hf-dark b, .hf-light b, .hf-edge b{--t1:var(--cut,16px);--t2:0px;border-radius:0!important;
+	clip-path:polygon(var(--t2) 0,calc(100% - var(--t1)) 0,100% var(--t1),100% calc(100% - var(--t2)),calc(100% - var(--t2)) 100%,var(--t1) 100%,0 calc(100% - var(--t1)),0 var(--t2))!important;
+	background-image:linear-gradient(45deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(225deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(315deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(135deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0)!important;
+	background-position:right top,left bottom,left top,right bottom!important;background-size:var(--t1) var(--t1),var(--t1) var(--t1),var(--t2) var(--t2),var(--t2) var(--t2)!important;
+	background-repeat:no-repeat!important;background-origin:border-box!important;
+	transition:--t1 .28s cubic-bezier(.2,.9,.1,1),--t2 .28s cubic-bezier(.2,.9,.1,1),background-color .2s,border-color .2s,color .2s,transform .2s}
+#menu button:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none}
+#formulario input,#formulario textarea{--ln:var(--line-strong);border-color:var(--ln)}
+#formulario [aria-invalid=true]{--ln:#ff4d4f}
+#formulario input:focus,#formulario textarea:focus{--ln:var(--signal-500);--lw:2px;border-color:var(--ln)!important;box-shadow:inset 0 0 0 1px var(--ln)}
+#contacto .btn.enviar,.hf-main .hf-input{--cut:20px}
+#pilares .nsBuild{--ln:#ffffff40}
+.ray-layout .ray-in{--cut:13px;--ln:#ffffff40}.ray-layout .ray-in:hover{--ln:#5ce115}
+.proj-cta a:hover{background-color:#a1ff76;box-shadow:none}
+.proj-play{filter:drop-shadow(0 12px 18px #000a)}.proj-play span{box-shadow:none}
+.hf-mail{z-index:1}
+/* the arrow keeps its cuts on hover, so it stays parallel to the field's own corner */
+.hf-main button:after{--cut:14px}.hf-ring{--cut:14.6px}
+.hf-dark b{--cut:22.3px}.hf-light b{--cut:21.8px}.hf-edge b{--cut:20.9px}
+.hf-main button:focus-visible{outline:0;box-shadow:none}
+@media(hover:hover){#menu:not(.open) button:hover, #menu:not(.open) button:hover:after, #contacto .btn.enviar:hover, #pilares .nsBuild:hover, .proj-cta a:hover, .ray-layout .ray-in:hover, .proj-cine:hover .proj-play span{--t1:0px;--t2:var(--cut,16px)}}
+#menu button:focus-visible:after, #contacto .btn.enviar:focus-visible, #pilares .nsBuild:focus-visible, .proj-cta a:focus-visible, .ray-layout .ray-in:focus-visible, .hf-main button:focus-visible:after{--ln:#fff;--ln2:#071003;--lw:2px;--lw2:2px;border-color:#fff;outline:0;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #071003}
+@media(prefers-reduced-motion:reduce){#menu button, #menu button:after, #formulario input, #formulario textarea, #contacto .btn.enviar, #pilares .nsBuild, .proj-cta a, .ray-layout .ray-in, .proj-play span, .hf-main .hf-input, .hf-main button:after, .hf-ring, .hf-dark b, .hf-light b, .hf-edge b{transition:none}}
+@media(forced-colors:active){#menu button, #menu button:after, #formulario input, #formulario textarea, #contacto .btn.enviar, #pilares .nsBuild, .proj-cta a, .ray-layout .ray-in, .proj-play span, .hf-main .hf-input, .hf-main button:after, .hf-ring, .hf-dark b, .hf-light b, .hf-edge b{clip-path:none!important}#menu button:focus-visible:after, #contacto .btn.enviar:focus-visible, #pilares .nsBuild:focus-visible, .proj-cta a:focus-visible, .ray-layout .ray-in:focus-visible, .hf-main button:focus-visible:after{outline:3px solid}}
+</style>
+<style>
+/* Turn on frames, cards, boxes and tags: same two cuts, without the hover swap. --box is the cut, --bl the line along it. */
+#servicios .servicio,#servicios .flecha,#servicios .chips li,.ray-photo,.proj-badge,.proj-browser,.proj-bar span,.proj-feed figure,.proj-cine,#pilares .fcard,#pilares .fcard .state,#pilares .fcard .pills span,#contacto .intake{border-radius:0!important;clip-path:polygon(0 0,calc(100% - var(--box)) 0,100% var(--box),100% 100%,var(--box) 100%,0 calc(100% - var(--box)))!important}
+#servicios .servicio::after,#servicios .flecha::after,#servicios .chips li::after,.proj-badge::after,.proj-browser::after,.proj-cine::after,#pilares .fcard .state::after,#pilares .fcard .pills span::after,#contacto .intake::after{content:"";display:block;position:absolute;inset:-1px;z-index:3;width:auto;height:auto;border-radius:0;transform:none;pointer-events:none;background:linear-gradient(45deg,#0000 calc(50% - var(--bw,1px)),var(--bl,#ffffff30) 0) right top/var(--box) var(--box) no-repeat border-box,linear-gradient(225deg,#0000 calc(50% - var(--bw,1px)),var(--bl,#ffffff30) 0) left bottom/var(--box) var(--box) no-repeat border-box}
+#servicios .servicio,.ray-photo,.proj-browser,.proj-cine,#contacto .intake{--box:28px}
+#servicios .flecha,#servicios .chips li,.proj-badge,#contacto .intake,#pilares .fcard .pills span{position:relative}
+#servicios .flecha{--box:14px;--bl:var(--line-strong)}#servicios .flecha::after{inset:0}
+#servicios .chips li{--box:8px;--bl:var(--line-strong)}
+.proj-badge{--box:10px;--bl:#5ce11580}.proj-bar span{--box:8px}.proj-feed figure{--box:14px}
+#contacto .intake::after{inset:0}
+/* a cut frame can't cast its own shadow, so the coloured glow sits behind it */
+.proj-side{position:relative;isolation:isolate}
+.proj-side::before{content:"";position:absolute;inset:-50px -50px 20px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--halo,#5ce1152e),transparent)}
+.proj-side:has(.proj-cine){--halo:#f0a94b33}.proj-side:has(.proj-game){--halo:#19c9c033}
+.proj-cine:focus-visible{outline:0}.proj-cine:focus-visible::after{--bl:#a1ff76;--bw:3px;box-shadow:inset 0 0 0 4px #a1ff76}
+/* folder cards: the thick frame follows the cut */
+/* px, not --u: on the card itself --u measures the window, not the card */
+#pilares .fcard{--box:46px}
+#pilares .fcard::after{--bl:var(--fedge);background:linear-gradient(225deg,var(--bl) calc(var(--box)*.7071 + 10px),#0000 0) right top/calc(var(--box) + 16px) calc(var(--box) + 16px) no-repeat border-box,linear-gradient(45deg,var(--bl) calc(var(--box)*.7071 + 10px),#0000 0) left bottom/calc(var(--box) + 16px) calc(var(--box) + 16px) no-repeat border-box}
+#pilares .fcard[aria-pressed=true]{box-shadow:none}#pilares .fcard[aria-pressed=true]::after{--bl:#5ce115}
+#pilares .fcard:focus-visible{outline:0}#pilares .fcard:focus-visible::after{--bl:#fff;border-color:#fff;box-shadow:inset 0 0 0 3px #071003}
+#pilares .fcard .folder{border-radius:0;background:linear-gradient(225deg,#0000 calc(14.14*var(--u)),var(--fpaper) 0)}
+#pilares .fcard .state{--box:calc(11*var(--u));--bl:currentColor;--bw:1.5px}
+#pilares .fcard .pills span{--box:calc(6*var(--u));--bl:color-mix(in srgb,var(--fink) 40%,transparent)}
+@media(max-width:740px){#servicios .servicio,.ray-photo,.proj-browser,.proj-cine,#contacto .intake{--box:22px}#pilares .fcard{--box:36px}}
+@media(forced-colors:active){#servicios .servicio,#servicios .flecha,#servicios .chips li,.ray-photo,.proj-badge,.proj-browser,.proj-bar span,.proj-feed figure,.proj-cine,#pilares .fcard,#pilares .fcard .state,#pilares .fcard .pills span,#contacto .intake{clip-path:none!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1921,15 +1986,24 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 
 <nav id="nav" aria-label="Primary" data-section="nav">
 	<a class="marca" href="#inicio" aria-label="nustart. home"><svg class="logo-ns" viewBox="0 0 318.68 54.95" role="img" aria-label="nustart."><use href="#nustart-logo"/></svg></a>
-	<div class="nav-centro">
-		<ul>
-			<li><a href="#proceso" data-seccion="proceso">How it works</a></li>
-			<li><a href="#servicios" data-seccion="servicios">Services</a></li>
-			<li><a href="#proyectos" data-seccion="proyectos">Projects</a></li>
-			<li><a href="#pilares" data-seccion="pilares">Build a brief</a></li>
-		</ul>
-	</div>
-	<a class="btn" href="#contacto">Start your rebrand <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></a>
+<div id="menu">
+<button type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><span aria-hidden="true">Menu</span><span aria-hidden="true">Close</span></button>
+<div id="menu-panel">
+<div class="big">
+<a style="--i:0" href="#proceso" data-seccion="proceso">How it works</a>
+<a style="--i:1" href="#servicios" data-seccion="servicios">Services</a>
+<a style="--i:2" href="#proyectos" data-seccion="proyectos">Projects</a>
+<a style="--i:3" href="#pilares" data-seccion="pilares">Build a brief</a>
+<a style="--i:4" href="#contacto" data-seccion="contacto">Contact</a>
+</div>
+<div class="small">
+<a style="--i:5" href="/in-this-twilight/">In This Twilight</a>
+<a style="--i:6" href="/going-forth-by-day/">Going Forth By Day</a>
+<a style="--i:7" href="https://www.linkedin.com/in/raymond-velez-96aa4a172/" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a style="--i:8" href="mailto:hello@nustart.ai">Email</a>
+</div>
+</div>
+</div>
 </nav>
 
 <main>
@@ -1940,9 +2014,22 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 			<h1>Every brand<br>deserves a<br><em>new start.</em></h1>
 			<p>I’m Ray Velez. I design identities, websites and films for companies that have outgrown their first look.</p>
 			<div class="hero-ctas interactivo">
-				<a class="btn lleno" href="#contacto">Start your rebrand <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></a>
-				<a class="btn fantasma" href="#pilares">Try a rebrand <svg class="barras" aria-hidden="true" viewBox="0 0 14 12"><rect x="0" y="8" width="2" height="4"/><rect x="4" y="5" width="2" height="7"/><rect x="8" y="2" width="2" height="10"/><rect x="12" y="0" width="2" height="12"/></svg></a>
+				<form class="hf" name="hero-email" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+					<input type="hidden" name="form-name" value="hero-email">
+					<p hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+					<div class="hf-box">
+						<i class="hf-glow"><b></b></i><i class="hf-dark"><b></b></i><i class="hf-light"><b></b></i><i class="hf-edge"><b></b></i>
+						<div class="hf-main">
+							<svg class="hf-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>
+							<input class="hf-input" type="email" name="email" required autocomplete="email" inputmode="email" aria-label="Your email address" aria-describedby="hfMsg" placeholder="Enter your email">
+							<i class="hf-ring"></i>
+							<button type="submit" aria-label="Start your rebrand"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></button>
+						</div>
+					</div>
+					<p class="hf-msg" id="hfMsg" role="status" aria-live="polite"></p>
+				</form>
 			</div>
+			<a class="explora" href="#proceso">↓ &nbsp; Scroll to explore</a>
 			<div class="rasgos">
 				<div><strong>1 founder</strong><span>Direct line</span></div>
 				<div><strong>AI-native</strong><span>Every model</span></div>
@@ -1985,7 +2072,7 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 				<span class="lema">Old brand in. New start out.</span>
 			</div>
 		</div>
-	<div class="rail"><a href="#proceso">↓ &nbsp; Scroll to explore</a><span>Pasco, WA &nbsp; / &nbsp; <time id="local"></time> PT</span><button type="button" id="motion">Ⅱ &nbsp; Pause motion</button></div></header>
+	<div class="rail"><button type="button" id="motion">Ⅱ &nbsp; Pause motion</button></div></header>
 
 	<!-- PROCESS: founder module, a code-drawn portrait that renders as you scroll -->
 	<section id="proceso" data-section="process" aria-labelledby="ray-title">
@@ -2068,7 +2155,7 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 <div class="proj-head"><span class="proj-badge"><i aria-hidden="true"></i>Recent projects</span></div>
 <div class="proj-wrap">
 <div class="proj-copy">
-<span class="proj-idx"><b>01</b> / 02 · Product</span>
+<span class="proj-idx"><b>01</b> / 03 · Product</span>
 <h2 id="proj-title">A one-shot HTML library for humans and agents.</h2>
 <p>InstaLanding.ai collects premium landing pages, product concepts, games and motion studies. Each one is a single HTML file you can copy, remix and ship. I designed it, built it and keep it growing.</p>
 <dl class="proj-stats"><div><dt>100+</dt><dd>One-shot pages</dd></div><div><dt>1</dt><dd>File each</dd></div><div><dt>0</dt><dd>Dependencies</dd></div><div><dt>MIT</dt><dd>Free to remix</dd></div></dl>
@@ -2083,7 +2170,7 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 </div>
 <div class="proj-wrap proj-flip">
 <div class="proj-copy">
-<span class="proj-idx"><b>02</b> / 02 · Cinematic film</span>
+<span class="proj-idx"><b>02</b> / 03 · Cinematic film</span>
 <h3 class="proj-title">A found-footage trailer, made by one person.</h3>
 <p>In This Twilight is a 1:44 trailer about the end of an ordinary world, told through camcorder clips from Southern Washington and cut to a gospel choir. The craft were built in Blender; Claude measured the song and planned every cut to the beat.</p>
 <dl class="proj-stats proj-three"><div><dt>1</dt><dd>Creator. A studio-grade trailer, no film crew</dd></div><div><dt>43</dt><dd>Shots, one cinematic look start to finish</dd></div><div><dt>±90ms</dt><dd>Every cut locked to the music</dd></div></dl>
@@ -2092,7 +2179,13 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 <a class="proj-cine" href="/in-this-twilight/" aria-label="In This Twilight: watch the trailer and see how it was made"><img src="/assets/img/twilight/poster-balloon.webp" alt="A giant saucer hangs over a hot-air balloon as the sun sets behind a valley town" width="1920" height="804" loading="lazy" decoding="async"><span class="proj-scope" aria-hidden="true">2.39:1 · 1:44</span><span class="proj-play" aria-hidden="true"><span>Watch the case study</span></span></a>
 <div class="proj-cta"><span class="proj-live proj-amber"><i aria-hidden="true"></i>Case study · Blender + Claude</span><a href="/in-this-twilight/">See how it was made <span aria-hidden="true">↗</span></a></div>
 </div>
-</div></section>
+</div>
+<div class="proj-wrap"><div class="proj-copy"><span class="proj-idx"><b>03</b> / 03 · Playable game</span>
+<h3 class="proj-title">A one-minute game that opens like a web page.</h3>
+<p>In Going Forth By Day you fly a ship with a human face through the twelve hours of the night and out into the sunrise. The model, music and code all fit in one HTML file.</p>
+<dl class="proj-stats proj-three"><div><dt>12</dt><dd>Gates, from sunset to sunrise</dd></div><div><dt>4 MB</dt><dd>The whole game, in one file</dd></div><div><dt>0</dt><dd>Installs, accounts or app stores</dd></div></dl></div>
+<div class="proj-side"><a class="proj-cine proj-game" href="/going-forth-by-day/" aria-label="Going Forth By Day: play the game"><img src="/assets/img/forth/title.webp" alt="The game’s title screen" width="1600" height="900" loading="lazy" decoding="async"><span class="proj-play" aria-hidden="true"><span>Play the game</span></span></a>
+<div class="proj-cta"><span class="proj-live"><i aria-hidden="true"></i>Playable · In your browser</span><a href="/going-forth-by-day/#process">See how it was made <span aria-hidden="true">↗</span></a></div></div></div></section>
 
 	<!-- PILLARS -->
 	<section id="pilares" data-section="pillars" style="--accent:92 225 21">
@@ -2132,13 +2225,9 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 					<p hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 					<div class="intake-cabeza ancho"><span class="pulso"></span>New-start intake <b>NS-01</b></div>
 					<div><label for="fNombre">Name</label><input id="fNombre" name="name" required autocomplete="name" placeholder="Your name"></div>
-					<div><label for="fOrg">Company / brand</label><input id="fOrg" name="company" autocomplete="organization" placeholder="Your brand"></div>
 					<div><label for="fCorreo">Email</label><input id="fCorreo" name="email" type="email" required autocomplete="email" placeholder="you@company.com"></div>
-					<div><label for="fEtapa">Where you are</label>
-						<select id="fEtapa" name="stage"><option>Just an idea</option><option>New business</option><option selected>Established, needs a refresh</option><option>Full reinvention</option></select></div>
-					<div class="ancho"><label for="fServicio">What you need</label>
-						<select id="fServicio" name="service"><option>Full rebrand</option><option>Brand audit &amp; strategy</option><option>Identity &amp; logo system</option><option>Product &amp; web</option><option>Content &amp; voice</option><option>Motion, video &amp; 3D</option><option>Product rebuild</option><option>Brand rebuild</option><option>Presence rebuild</option><option>Not sure yet</option></select></div>
-					<div class="ancho"><label for="fMsg">Tell Ray about it</label><textarea id="fMsg" name="message" placeholder="What you do, what's not working, where you want to be…"></textarea></div>
+					<div class="ancho"><label for="fOrg">Company (optional)</label><input id="fOrg" name="company" autocomplete="organization" placeholder="Your company"></div>
+					<div class="ancho"><label for="fMsg">Message</label><textarea id="fMsg" name="message" required placeholder="What you do, what's not working, where you want to be…"></textarea></div>
 					<div class="ancho"><button class="btn lleno enviar" type="submit">Send to Ray <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></button></div>
 					<div class="confirmado" id="confirmado" role="status" aria-live="polite">Thanks, it’s in. Ray will reply within one business day.</div>
 				</form>
@@ -2205,11 +2294,9 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 			last.parentNode.insertBefore(d, last.nextSibling);
 		}
 	});
-	var nav = document.getElementById('nav');
 	var velo = document.getElementById('velo');
 	function alDesplazar(){
 		var y = window.scrollY, h = window.innerHeight;
-		nav.classList.toggle('solido', y > 40);
 		var k = Math.min(1, Math.max(0, (y - h * 0.08) / (h * 0.95)));
 		velo.style.opacity = k * k * (3 - 2 * k);
 	}
@@ -2257,14 +2344,14 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 	}, 1000);
 
 	/* nav: highlight the section in view */
-	var enlaces = document.querySelectorAll('nav ul a[data-seccion]');
+	var enlaces = document.querySelectorAll('#menu a[data-seccion]');
 	function marcar(id){ enlaces.forEach(function(a){ a.classList.toggle('activo', a.getAttribute('data-seccion') === id); }); }
 	marcar('proceso');
 	if('IntersectionObserver' in window){
 		var ioNav = new IntersectionObserver(function(es){
 			es.forEach(function(e){ if(e.isIntersecting) marcar(e.target.id); });
 		}, {rootMargin:'-45% 0px -50% 0px'});
-		['proceso','servicios','proyectos','pilares'].forEach(function(id){ ioNav.observe(document.getElementById(id)); });
+		['inicio','proceso','servicios','proyectos','pilares','contacto'].forEach(function(id){ ioNav.observe(document.getElementById(id)); });
 	}
 
 	/* radar: cycle PRODUCT / BRAND / PRESENCE; hover a label to pick one */
@@ -2312,16 +2399,36 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 		});
 		c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
 	});
-	document.querySelectorAll('[data-plan]').forEach(function(a){
-		a.addEventListener('click', function(){ document.getElementById('fServicio').value = a.getAttribute('data-plan'); });
-	});
+
+	/* hero email field: its own Netlify form, so these sign-ups are listed separately */
+	(function(){
+		var f = document.querySelector('.hf'), campo = f.querySelector('.hf-input'), boton = f.querySelector('button'), msg = document.getElementById('hfMsg');
+		function decir(t, mal){ msg.textContent = t; msg.classList.toggle('bad', !!mal); }
+		campo.addEventListener('input', function(){ campo.removeAttribute('aria-invalid'); decir(''); });
+		f.addEventListener('submit', function(e){
+			e.preventDefault();
+			if(boton.disabled) return;
+			campo.value = campo.value.trim();
+			if(!campo.value || !campo.checkValidity()){ campo.setAttribute('aria-invalid', 'true'); decir('Enter an email address, like you@company.com.', true); campo.focus(); return; }
+			boton.disabled = true;
+			fetch('/', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body: new URLSearchParams(new FormData(f)).toString()
+			}).then(function(r){
+				if(!r.ok) throw new Error(r.status);
+				f.reset(); decir('Thanks, it’s in. Ray will reply within one business day.');
+			}).catch(function(){ decir('That didn’t send. Try again, or write to hello@nustart.ai.', true); })
+			.then(function(){ boton.disabled = false; });
+		});
+	})();
 
 	/* intake form: posts to Netlify Forms; falls back to a pre-filled email if that fails */
 	var form = document.getElementById('formulario');
 	form.addEventListener('submit', function(e){
 		e.preventDefault();
 		var ok = true;
-		['fNombre','fCorreo'].forEach(function(id){
+		['fNombre','fCorreo','fMsg'].forEach(function(id){
 			var c = document.getElementById(id);
 			var valido = c.value.trim() && c.checkValidity();
 			c.style.borderColor = valido ? '' : '#ff4d4f';
@@ -2342,185 +2449,12 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 			aviso.style.display = 'block';
 			form.reset();
 		}).catch(function(){
-			var cuerpo = 'Name: ' + v('fNombre') + '\nCompany / brand: ' + v('fOrg') + '\nEmail: ' + v('fCorreo') +
-				'\nWhere we are: ' + v('fEtapa') + '\nWhat we need: ' + v('fServicio') + '\n\n' + v('fMsg');
+			var cuerpo = 'Name: ' + v('fNombre') + (v('fOrg') ? '\nCompany: ' + v('fOrg') : '') + '\nEmail: ' + v('fCorreo') + '\n\n' + v('fMsg');
 			var asunto = 'New start: ' + (v('fOrg') || v('fNombre'));
 			aviso.textContent = 'Couldn’t send from here, so your email app should open with this filled in. If it doesn’t, write to hello@nustart.ai.';
 			aviso.style.display = 'block';
 			window.location.href = 'mailto:hello@nustart.ai?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
 		}).then(function(){ boton.disabled = false; boton.removeAttribute('aria-busy'); });
-	});
-})();
-</script>
-<script>
-/* intake dropdowns: a styled listbox in front of each native <select>.
-   The select stays in the form (Netlify reads it); this UI only drives its value. */
-(function(){
-	var form = document.getElementById('formulario');
-	if(!form) return;
-	var proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
-	var protoIdx = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'selectedIndex');
-	var cuenta = 0;
-
-	form.querySelectorAll('select').forEach(function(sel){
-		var id = sel.id || ('nsSel' + (++cuenta));
-		var etiqueta = form.querySelector('label[for="' + id + '"]');
-		var nombre = etiqueta ? etiqueta.textContent.trim() : '';
-		var originales = [].map.call(sel.options, function(o){ return o.value; });
-
-		var caja = document.createElement('div');
-		caja.className = 'ns-select';
-		sel.parentNode.insertBefore(caja, sel);
-		caja.appendChild(sel);
-		sel.tabIndex = -1;
-		sel.setAttribute('aria-hidden', 'true');
-
-		var boton = document.createElement('button');
-		boton.type = 'button';
-		boton.className = 'ns-trigger';
-		boton.id = id + 'Btn';
-		boton.setAttribute('aria-haspopup', 'listbox');
-		boton.setAttribute('aria-expanded', 'false');
-		boton.innerHTML = '<span class="ns-valor"></span><span class="ns-chev" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></svg></span>';
-		caja.insertBefore(boton, sel);
-		if(etiqueta){ etiqueta.htmlFor = boton.id; etiqueta.id = etiqueta.id || (id + 'Lbl'); boton.setAttribute('aria-labelledby', etiqueta.id + ' ' + boton.id); }
-		var valor = boton.querySelector('.ns-valor');
-
-		var lista = document.createElement('ul');
-		lista.className = 'ns-lista';
-		lista.id = id + 'Lista';
-		lista.setAttribute('role', 'listbox');
-		lista.tabIndex = -1;
-		if(etiqueta) lista.setAttribute('aria-labelledby', etiqueta.id);
-		boton.setAttribute('aria-controls', lista.id);
-		document.body.appendChild(lista);
-
-		var activa = -1, abierta = false, buscar = '', buscarT;
-
-		function sync(){
-			var o = sel.options[sel.selectedIndex];
-			valor.textContent = o ? o.text : '';
-		}
-		/* keep the trigger in step when other scripts set the value, add options, or the form resets */
-		Object.defineProperty(sel, 'value', { configurable:true, get:function(){ return proto.get.call(sel); }, set:function(v){ proto.set.call(sel, v); sync(); } });
-		Object.defineProperty(sel, 'selectedIndex', { configurable:true, get:function(){ return protoIdx.get.call(sel); }, set:function(v){ protoIdx.set.call(sel, v); sync(); } });
-		new MutationObserver(sync).observe(sel, { childList:true, subtree:true, attributes:true });
-		sel.addEventListener('change', sync);
-		form.addEventListener('reset', function(){ setTimeout(sync, 0); });
-
-		function construir(){
-			lista.innerHTML = '';
-			var cab = document.createElement('li');
-			cab.className = 'ns-cabeza';
-			cab.setAttribute('role', 'presentation');
-			cab.innerHTML = '<span></span><b></b>';
-			cab.firstChild.textContent = nombre;
-			cab.lastChild.textContent = String(sel.options.length).padStart(2, '0') + ' options';
-			lista.appendChild(cab);
-			[].forEach.call(sel.options, function(o, i){
-				var li = document.createElement('li');
-				li.className = 'ns-opcion' + (originales.indexOf(o.value) < 0 ? ' extra' : '');
-				li.id = lista.id + '-' + i;
-				li.setAttribute('role', 'option');
-				li.setAttribute('aria-selected', i === sel.selectedIndex ? 'true' : 'false');
-				li.innerHTML = '<span class="ns-num" aria-hidden="true"></span><span class="ns-txt"></span><span class="ns-marca" aria-hidden="true"></span>';
-				li.firstChild.textContent = String(i + 1).padStart(2, '0');
-				li.children[1].textContent = o.text;
-				li.addEventListener('mousemove', function(){ if(activa !== i) marcar(i, false); });
-				li.addEventListener('click', function(){ elegir(i); });
-				lista.appendChild(li);
-			});
-		}
-		function opciones(){ return lista.querySelectorAll('.ns-opcion'); }
-		function marcar(i, desplazar){
-			var ops = opciones();
-			if(!ops.length) return;
-			activa = Math.max(0, Math.min(ops.length - 1, i));
-			ops.forEach(function(li, k){ li.classList.toggle('activa', k === activa); });
-			lista.setAttribute('aria-activedescendant', ops[activa].id);
-			if(desplazar) ops[activa].scrollIntoView({ block:'nearest' });
-		}
-		function colocar(){
-			var r = boton.getBoundingClientRect();
-			if(r.bottom < 0 || r.top > innerHeight){ cerrar(false); return; }
-			lista.style.left = r.left + 'px';
-			lista.style.width = r.width + 'px';
-			lista.style.maxHeight = '';
-			var alto = lista.offsetHeight, abajo = innerHeight - r.bottom - 12, encima = r.top - 12;
-			var subir = alto > abajo && encima > abajo;
-			lista.classList.toggle('arriba', subir);
-			if(subir){ lista.style.top = ''; lista.style.bottom = (innerHeight - r.top + 6) + 'px'; lista.style.maxHeight = Math.min(360, encima) + 'px'; }
-			else { lista.style.bottom = ''; lista.style.top = (r.bottom + 6) + 'px'; lista.style.maxHeight = Math.min(360, abajo) + 'px'; }
-		}
-		function abrir(){
-			if(abierta) return;
-			abierta = true;
-			construir();
-			colocar();
-			lista.classList.add('abierta');
-			boton.setAttribute('aria-expanded', 'true');
-			marcar(sel.selectedIndex, true);
-			lista.focus({ preventScroll:true });
-			addEventListener('scroll', colocar, true);
-			addEventListener('resize', colocar);
-			document.addEventListener('pointerdown', fuera, true);
-		}
-		function cerrar(enfocar){
-			if(!abierta) return;
-			abierta = false;
-			lista.classList.remove('abierta');
-			boton.setAttribute('aria-expanded', 'false');
-			lista.removeAttribute('aria-activedescendant');
-			removeEventListener('scroll', colocar, true);
-			removeEventListener('resize', colocar);
-			document.removeEventListener('pointerdown', fuera, true);
-			if(enfocar !== false) boton.focus({ preventScroll:true });
-		}
-		function elegir(i){
-			if(i !== sel.selectedIndex){
-				sel.selectedIndex = i;
-				sel.dispatchEvent(new Event('change', { bubbles:true }));
-			}
-			cerrar();
-		}
-		function fuera(e){ if(!lista.contains(e.target) && !boton.contains(e.target)) cerrar(false); }
-		function teclear(ch){
-			clearTimeout(buscarT);
-			buscar += ch.toLowerCase();
-			buscarT = setTimeout(function(){ buscar = ''; }, 600);
-			var ops = [].slice.call(sel.options), n = ops.length, desde = abierta ? activa : sel.selectedIndex;
-			for(var k = 1; k <= n; k++){
-				var j = (desde + (buscar.length > 1 ? k - 1 : k)) % n;
-				if(ops[j].text.toLowerCase().indexOf(buscar) === 0){ return j; }
-			}
-			return -1;
-		}
-
-		boton.addEventListener('click', function(){ abierta ? cerrar() : abrir(); });
-		boton.addEventListener('keydown', function(e){
-			if(['ArrowDown','ArrowUp','Enter',' '].indexOf(e.key) > -1){ e.preventDefault(); abrir(); if(e.key === 'ArrowUp') marcar(activa - 1, true); }
-			else if(e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey){
-				var j = teclear(e.key);
-				if(j > -1 && j !== sel.selectedIndex){ sel.selectedIndex = j; sel.dispatchEvent(new Event('change', { bubbles:true })); }
-			}
-		});
-		lista.addEventListener('keydown', function(e){
-			var n = opciones().length;
-			switch(e.key){
-				case 'ArrowDown': e.preventDefault(); marcar(activa + 1, true); break;
-				case 'ArrowUp': e.preventDefault(); marcar(activa - 1, true); break;
-				case 'Home': case 'PageUp': e.preventDefault(); marcar(0, true); break;
-				case 'End': case 'PageDown': e.preventDefault(); marcar(n - 1, true); break;
-				case 'Enter': case ' ': e.preventDefault(); elegir(activa); break;
-				case 'Escape': e.preventDefault(); cerrar(); break;
-				case 'Tab': elegir(activa); break;
-				default:
-					if(e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey){ var j = teclear(e.key); if(j > -1) marcar(j, true); }
-			}
-		});
-		lista.addEventListener('blur', function(){ setTimeout(function(){ if(abierta && !lista.contains(document.activeElement) && document.activeElement !== boton) cerrar(false); }, 0); });
-
-		sync();
 	});
 })();
 </script>
@@ -2691,7 +2625,7 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
 </script>
 <script>
 (()=>{
- const field=document.querySelector('.field'), btn=document.querySelector('#motion'),clock=document.querySelector('#local');
+ const field=document.querySelector('.field'), btn=document.querySelector('#motion');
  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function sync(){
  document.querySelector('.ns-horizon').classList.toggle('rest',paused);field.classList.toggle('still',paused);document.querySelector('.ray-photo').classList.toggle('ray-still',paused);
@@ -2701,15 +2635,13 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(12px)}
  addEventListener('pointermove',e=>{
  if(!paused&&e.pointerType==='mouse'&&scrollY<innerHeight) field.style.translate=((e.clientX/innerWidth-.5)*26)+'px '+((e.clientY/innerHeight-.5)*26)+'px'
  });
- const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'2-digit',minute:'2-digit'});
- function tick(){clock.textContent=fmt.format(new Date())}
- tick();setInterval(tick,15000)
 })();
 </script><script>
 (()=>{
-const q=x=>document.querySelector(x),cards=[...document.querySelectorAll('#pilares .fcard')],field=q('#fServicio'),btn=q('#pilares .nsBuild');
+const q=x=>document.querySelector(x),cards=[...document.querySelectorAll('#pilares .fcard')],field=q('#fMsg'),btn=q('#pilares .nsBuild');
 if(!cards.length)return;
 const DAMP=.6,FREQ=11.03,STIFF=FREQ*FREQ,DRAG=2*DAMP*FREQ,still=matchMedia('(prefers-reduced-motion: reduce)');
+let auto='';
 const on=c=>c.getAttribute('aria-pressed')==='true';
 function update(){const n=cards.filter(on).length;btn.textContent=n?'Continue with '+n+' of 3 ↗':'Build your brief ↗';btn.classList.toggle('on',n>0)}
 cards.forEach(card=>{
@@ -2725,12 +2657,13 @@ cards.forEach(card=>{
  card.addEventListener('click',e=>{
   card.setAttribute('aria-pressed',!on(card));
   if(e.pointerType&&e.pointerType!=='mouse'){go(1);setTimeout(()=>go(0),420)}
-  const chosen=cards.filter(on).map(c=>c.dataset.name);
-  if(field&&chosen.length){const val=chosen.length===1?chosen[0]+' rebuild':chosen.length===2?chosen.join(' + '):'Full rebrand';
-   if(![...field.options].some(o=>o.value===val))field.add(new Option(val,val));field.value=val}
+  // start the message from the picked cards, but never touch words the visitor typed
+  const names=cards.filter(on).map(c=>c.dataset.name.toLowerCase()),last=names.pop();
+  if(field&&(!field.value.trim()||field.value===auto)){
+   auto=last?"I'd like to rebuild my "+(names.length?names.join(', ')+' and ':'')+last+'. ':'';field.value=auto}
   update()});
 });
-if(field)field.addEventListener('change',()=>{cards.forEach(c=>c.setAttribute('aria-pressed',field.value.includes(c.dataset.name)||field.value==='Full rebrand'));update()});
+if(field)field.form.addEventListener('reset',()=>{auto='';cards.forEach(c=>c.setAttribute('aria-pressed','false'));update()});
 update();
 })();
 </script><script>(()=>{
@@ -2767,5 +2700,17 @@ async function render(){
 }
 render().catch(()=>frame.classList.remove('coded'));
 })();
-</script></body>
+</script><script>
+/* site menu */
+(function(){
+	var m=document.getElementById('menu'),b=m.querySelector('button'),p=document.getElementById('menu-panel');
+	function set(open){m.classList.toggle('open',open);b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Close menu':'Open menu')}
+	b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+	p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+	document.addEventListener('pointerdown',function(e){if(!m.contains(e.target))set(false)});
+	document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
+	m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))set(false)});
+})();
+</script>
+</body>
 </html>
