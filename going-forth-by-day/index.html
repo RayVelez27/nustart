@@ -191,7 +191,7 @@ footer a:hover{color:var(--lime2)}
 }
 .player,.player.on{aspect-ratio:16/9}
 .under{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.under p{margin:0;font-size:15px}.fs{cursor:pointer}
+.under p{margin:0;font-size:15px}.under .links{display:flex;gap:10px;flex-wrap:wrap}.fs{cursor:pointer}
 .scope{aspect-ratio:16/9}
 blockquote{border:0;padding:0;font:400 clamp(20px,1.9vw,28px)/1.45 inter,sans-serif}
 .night{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:44px;align-items:end;height:230px}
@@ -294,7 +294,7 @@ nav:has(#menu){pointer-events:none}nav:has(#menu)>*{pointer-events:auto}
 <div class="hero-head"><div><span class="badge"><i aria-hidden="true"></i>Case study · Playable game</span><h1 class="disp">Going Forth By Day.</h1></div>
 <p class="sub">Fly a ship with a human face through one night, from sunset to sunrise. It plays right here in your browser.</p></div>
 <div class="player" id="player"><button type="button" id="play" aria-label="Play Going Forth By Day"><span class="glow"><span class="glow-in"><span class="glow-label">Play the game</span><span class="glow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span></button><img src="/assets/img/forth/title.webp" alt="A ship with a pale human face floats before an arched gate, under a neon sign reading Going Forth By Day" width="1600" height="900" fetchpriority="high"></div>
-<div class="under"><p>Steer with the mouse, arrow keys or a finger. Hold click or Space to fire. Best with sound.</p><button class="btn fs" id="fs" type="button">Play full screen</button></div>
+<div class="under"><p>Steer with the mouse, arrow keys or a finger. Hold click or Space to fire. Best with sound.</p><div class="links"><button class="btn fs" id="fs" type="button">Play full screen</button><a class="btn" href="https://github.com/RayVelez27/going-forth-by-day" target="_blank" rel="noopener">View on GitHub ↗</a></div></div>
 <dl class="facts"><div><dt>12</dt><dd>Gates, one per hour</dd></div><div><dt>107</dt><dd>Suns to collect</dd></div><div><dt>1 min</dt><dd>Sunset to sunrise</dd></div><div><dt>1</dt><dd>HTML file</dd></div><div><dt>0</dt><dd>Installs</dd></div></dl>
 </div></header>
 
