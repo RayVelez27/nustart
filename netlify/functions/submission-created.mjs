@@ -9,10 +9,8 @@
 
 const LABELS = {
   name: "Name",
-  company: "Company / brand",
+  company: "Company",
   email: "Email",
-  stage: "Where they are",
-  service: "What they need",
   message: "Message",
 };
 const SKIP = new Set(["form-name", "bot-field", "ip", "user_agent", "referrer"]);
@@ -47,7 +45,7 @@ export const handler = async (event) => {
     .join("");
   const text = ordered.map((k) => `${LABELS[k] || k}: ${data[k] ?? ""}`).join("\n");
 
-  const who = (data.company || data.name || "someone").toString().slice(0, 80);
+  const who = (data.company || data.name || data.email || "someone").toString().slice(0, 80);
   const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || "") ? data.email : undefined;
 
   const html = `<div style="font-family:Inter,Segoe UI,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px">

@@ -42,11 +42,11 @@ p{margin:0 0 16px;color:var(--soft)}
 
 
 /* nav */
-nav.top{position:sticky;top:0;z-index:20;height:76px;padding:0 var(--g);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;background:#06070680;backdrop-filter:blur(20px)}
+nav.top{position:sticky;top:0;z-index:20;height:76px;padding:0 var(--g);display:flex;align-items:center;justify-content:space-between}
 nav.top .logo{width:118px;height:auto;display:block}
-nav.top ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-nav.top ul a{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-decoration:none}
-nav.top ul a:hover{color:var(--lime2)}
+
+
+
 
 /* hero */
 .hero{padding:clamp(48px,6vw,96px) var(--g) clamp(56px,7vw,110px)}
@@ -56,12 +56,46 @@ nav.top ul a:hover{color:var(--lime2)}
 .player{position:relative;aspect-ratio:1920/804;transition:aspect-ratio .5s;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 40px 120px -40px #000}
 .player.on{aspect-ratio:16/9}
 .player img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s}
-.player button{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
-.player button span{display:flex;align-items:center;gap:12px;padding:16px 24px 16px 18px;border-radius:99px;background:#fafbf6;color:#060706;font:600 15px inter,sans-serif;box-shadow:0 18px 50px #000a;transition:transform .25s}
-.player button span:before{content:"";width:0;height:0;border-left:13px solid #060706;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:6px}
-.player button:hover span{transform:scale(1.05)}
+/* z-index keeps the button above the poster, which gets its own layer when it zooms on hover */
+.player button{all:unset;position:absolute;inset:0;z-index:1;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 .player button:hover + img,.player:hover img{transform:scale(1.02)}
-.player button:focus-visible span{outline:2px solid var(--lime2);outline-offset:4px}
+/* trailer button, adapted from Uiverse.io by Ashon-G */
+.glow{--duration:7s;--c1:rgba(255,163,26,.7);--c2:#1a23ff;--c3:#e21bda;--c4:rgba(255,232,26,.7);position:relative;isolation:isolate;display:block;font:600 17px/1.5 inter,sans-serif;letter-spacing:.01em;color:#fff;transition:transform .25s}
+.glow:after{content:"";position:absolute;inset:5px;z-index:-1;background:#ffdf57;opacity:.6;filter:blur(13px)}
+.glow:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 3px 12px rgba(255,223,52,.9),inset 0 -3px 4px rgba(255,250,215,.8)}
+.glow-in{position:relative;display:block;overflow:hidden;isolation:isolate;padding:17px 32px 17px 26px}
+.glow-label{position:relative;z-index:1;display:flex;align-items:center;gap:13px;white-space:nowrap;text-shadow:0 1px 3px #3a0a4acc,0 0 12px #3a0a4a99}
+.glow-label:before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 1px 2px #3a0a4a99)}
+/* the circles were drawn for a 132 x 48 button; this layer stretches them to fit ours */
+.glow-dots{position:absolute;left:0;top:0;width:132px;height:48px;transform:scale(2,1.25);transform-origin:0 0}
+.glow-dots i{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;animation:var(--duration) linear infinite}
+.player button:hover .glow{--duration:1.4s;transform:scale(1.05)}
+.glow-dots i:nth-child(12){background:var(--c4);filter:blur(8px);transform:translate(0px,-40px);animation-name:glow-1}
+.glow-dots i:nth-child(11){background:var(--c1);filter:blur(12px);transform:translate(92px,8px);animation-name:glow-2}
+.glow-dots i:nth-child(10){background:var(--c2);filter:blur(14px);transform:translate(-12px,-12px);animation-name:glow-3}
+.glow-dots i:nth-child(9){background:var(--c2);filter:blur(14px);transform:translate(80px,-12px);animation-name:glow-4}
+.glow-dots i:nth-child(8){background:var(--c3);filter:blur(16px);transform:translate(12px,-4px);animation-name:glow-5}
+.glow-dots i:nth-child(7){background:var(--c3);filter:blur(16px);transform:translate(56px,16px);animation-name:glow-6}
+.glow-dots i:nth-child(6){background:var(--c1);filter:blur(12px);transform:translate(8px,28px);animation-name:glow-7}
+.glow-dots i:nth-child(5){background:var(--c1);filter:blur(12px);transform:translate(28px,-4px);animation-name:glow-8}
+.glow-dots i:nth-child(4){background:var(--c4);filter:blur(8px);transform:translate(20px,-12px);animation-name:glow-9}
+.glow-dots i:nth-child(3){background:var(--c4);filter:blur(8px);transform:translate(64px,16px);animation-name:glow-10}
+.glow-dots i:nth-child(2){background:var(--c1);filter:blur(12px);transform:translate(4px,4px);animation-name:glow-11}
+.glow-dots i:nth-child(1){background:var(--c1);filter:blur(14px);transform:translate(52px,4px);animation-name:glow-12}
+@keyframes glow-1{33%{transform:translate(0px,16px)}66%{transform:translate(12px,64px)}}
+@keyframes glow-2{33%{transform:translate(80px,-10px)}66%{transform:translate(72px,-48px)}}
+@keyframes glow-3{33%{transform:translate(20px,12px)}66%{transform:translate(12px,4px)}}
+@keyframes glow-4{33%{transform:translate(76px,-12px)}66%{transform:translate(112px,-8px)}}
+@keyframes glow-5{33%{transform:translate(84px,28px)}66%{transform:translate(40px,-32px)}}
+@keyframes glow-6{33%{transform:translate(28px,-16px)}66%{transform:translate(76px,-56px)}}
+@keyframes glow-7{33%{transform:translate(8px,28px)}66%{transform:translate(20px,-60px)}}
+@keyframes glow-8{33%{transform:translate(32px,-4px)}66%{transform:translate(56px,-20px)}}
+@keyframes glow-9{33%{transform:translate(20px,-12px)}66%{transform:translate(80px,-8px)}}
+@keyframes glow-10{33%{transform:translate(68px,20px)}66%{transform:translate(100px,28px)}}
+@keyframes glow-11{33%{transform:translate(4px,4px)}66%{transform:translate(68px,20px)}}
+@keyframes glow-12{33%{transform:translate(56px,0px)}66%{transform:translate(60px,-32px)}}
+@media(max-width:740px){.glow{font-size:15px}.glow-in{padding:13px 24px 13px 20px}}
+@media(prefers-reduced-motion:reduce){.glow,.player img{transition:none}.glow-dots i{animation:none}}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .player .yt{position:absolute;right:16px;bottom:14px;font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffffffb0;text-decoration:none;pointer-events:auto}
 .facts{display:flex;flex-wrap:wrap;gap:0;margin-top:22px;border-top:1px solid var(--line)}
@@ -158,7 +192,7 @@ footer a:hover{color:var(--lime2)}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 @media(max-width:1000px){
- nav.top ul{display:none}
+
  .hero-head,.two,.craft,.cta{grid-template-columns:1fr}
  .ideas,.beats,.uses{grid-template-columns:1fr}
  .claude{grid-template-columns:1fr 1fr}
@@ -172,10 +206,74 @@ footer a:hover{color:var(--lime2)}
 @media(max-width:740px){
  :root{--g:6vw}
  nav.top{height:64px}
- nav.top .btn{font-size:12px;padding:9px 13px}
+
  .claude,.credits{grid-template-columns:1fr}
  .player{border-radius:12px}
 }
+</style>
+<style>
+/* site menu: a pill that opens into a panel. The same block is used on every page. */
+#menu,#menu *{box-sizing:border-box}
+nav:has(#menu){pointer-events:none}nav:has(#menu)>*{pointer-events:auto}
+#menu{position:relative;--in:cubic-bezier(.76,0,.24,1)}
+#menu button{all:unset;box-sizing:border-box;position:relative;z-index:2;display:block;width:104px;height:44px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#menu button span{display:grid;place-items:center;height:44px;font:600 14px/1 inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:#fafbf5;color:#080908;transition:transform .5s var(--in)}
+#menu button span+span{background:#5ce115;color:#071003}
+#menu button:hover span:first-child{background:#5ce115}
+#menu button:hover span+span{background:#a1ff76}
+#menu.open button span{transform:translateY(-100%)}
+#menu-panel{position:absolute;z-index:1;top:-8px;right:-8px;width:min(430px,calc(100vw - 2*var(--g,24px) + 16px));max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;padding:84px 32px 30px;background:linear-gradient(45deg,#0000 calc(50% - 1px),#ffffff40 0) right top/22px 22px no-repeat,linear-gradient(225deg,#0000 calc(50% - 1px),#ffffff40 0) left bottom/22px 22px no-repeat,#101210;box-shadow:inset 0 0 0 1px #ffffff24;visibility:hidden;clip-path:polygon(calc(100% - 112px) 8px,calc(calc(100% - 8px) - 16px) 8px,calc(100% - 8px) calc(8px + 16px),calc(100% - 8px) 52px,calc(calc(100% - 112px) + 16px) 52px,calc(100% - 112px) calc(52px - 16px));transition:clip-path .6s var(--in),visibility 0s .6s}
+#menu.open #menu-panel{visibility:visible;clip-path:polygon(0px 0px,calc(100% - 22px) 0px,100% calc(0px + 22px),100% 100%,calc(0px + 22px) 100%,0px calc(100% - 22px));transition:clip-path .6s var(--in),visibility 0s}
+#menu-panel a{display:block;color:#fafbf6;text-decoration:none;opacity:0;transform:translateY(22px);transition:color .2s,opacity .2s,transform .2s}
+#menu.open #menu-panel a{opacity:1;transform:none;transition:color .2s,opacity .5s calc(.22s + var(--i)*.05s),transform .6s cubic-bezier(.2,.7,.2,1) calc(.22s + var(--i)*.05s)}
+#menu-panel .big a{padding:8px 0;font:400 clamp(26px,7.4vw,36px)/1.15 "nustart display",inter,sans-serif;letter-spacing:0}
+#menu-panel .small{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:22px;padding-top:16px;border-top:1px solid #ffffff1f}
+#menu-panel .small a{padding:11px 0;font:400 15px/1.35 inter,system-ui,sans-serif;letter-spacing:-.01em;color:#c9cdc6}
+#menu-panel a:hover,#menu-panel a.activo,#menu-panel a[aria-current]{color:#a1ff76}
+#menu-panel a:focus-visible{outline:2px solid #a1ff76;outline-offset:2px;border-radius:6px;box-shadow:none}
+@media(max-width:480px){#menu-panel{padding-inline:26px}}
+@media(prefers-reduced-motion:reduce){#menu *,#menu.open #menu-panel,#menu.open #menu-panel a{transition:none!important}}
+</style>
+<style>
+/* Turn: the button and field shape, from the n and u in the logo. --t1 cuts top right and bottom left, --t2 the other two;
+   buttons swap them on hover. --cut sets the size. --ln is the outline colour, also drawn along the cuts, where a border can't go. */
+@property --t1{syntax:"<length>";inherits:false;initial-value:0px}
+@property --t2{syntax:"<length>";inherits:false;initial-value:0px}
+#menu button, #menu button:after, .btn, .glow-in, .glow:before{--t1:var(--cut,16px);--t2:0px;border-radius:0!important;
+	clip-path:polygon(var(--t2) 0,calc(100% - var(--t1)) 0,100% var(--t1),100% calc(100% - var(--t2)),calc(100% - var(--t2)) 100%,var(--t1) 100%,0 calc(100% - var(--t1)),0 var(--t2))!important;
+	background-image:linear-gradient(45deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(225deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(315deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0),linear-gradient(135deg,#0000 calc(50% - var(--lw,1px) - var(--lw2,0px)),var(--ln2,#0000) 0 calc(50% - var(--lw,1px)),var(--ln,#0000) 0)!important;
+	background-position:right top,left bottom,left top,right bottom!important;background-size:var(--t1) var(--t1),var(--t1) var(--t1),var(--t2) var(--t2),var(--t2) var(--t2)!important;
+	background-repeat:no-repeat!important;background-origin:border-box!important;
+	transition:--t1 .28s cubic-bezier(.2,.9,.1,1),--t2 .28s cubic-bezier(.2,.9,.1,1),background-color .2s,border-color .2s,color .2s,transform .2s}
+#menu button:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none}
+.btn{--ln:#ffffff40}.btn:hover,.btn.lime{--ln:var(--lime)}
+.glow-in,.glow:before{--cut:20px}.glow-in{background-color:#ffe03c}.glow:before{--ln:#fffad7cc;--lw:2px}
+@media(max-width:740px){.glow-in,.glow:before{--cut:18px}}
+@media(hover:hover){#menu:not(.open) button:hover, #menu:not(.open) button:hover:after, .btn:hover, .player button:hover .glow-in, .player button:hover .glow:before{--t1:0px;--t2:var(--cut,16px)}}
+#menu button:focus-visible:after, .btn:focus-visible, .player button:focus-visible .glow:before{--ln:#fff;--ln2:#071003;--lw:2px;--lw2:2px;border-color:#fff;outline:0;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #071003}
+@media(prefers-reduced-motion:reduce){#menu button, #menu button:after, .btn, .glow-in, .glow:before{transition:none}}
+@media(forced-colors:active){#menu button, #menu button:after, .btn, .glow-in, .glow:before{clip-path:none!important}#menu button:focus-visible:after, .btn:focus-visible, .player button:focus-visible .glow:before{outline:3px solid}}
+</style>
+<style>
+/* Turn on frames, cards, boxes and tags: same two cuts, without the hover swap. --box is the cut, --bl the line along it. */
+.badge,.player,.ideas,.scope,.beats figure,.tag,.uses div,.cta,.claude div{border-radius:0!important;clip-path:polygon(0 0,calc(100% - var(--box)) 0,100% var(--box),100% 100%,var(--box) 100%,0 calc(100% - var(--box)))!important}
+.badge::after,.player::after,.ideas::after,.beats figure::after,.tag::after,.uses div::before,.cta::after,.claude div::after{content:"";display:block;position:absolute;inset:-1px;z-index:3;width:auto;height:auto;border-radius:0;transform:none;pointer-events:none;background:linear-gradient(45deg,#0000 calc(50% - var(--bw,1px)),var(--bl,#ffffff30) 0) right top/var(--box) var(--box) no-repeat border-box,linear-gradient(225deg,#0000 calc(50% - var(--bw,1px)),var(--bl,#ffffff30) 0) left bottom/var(--box) var(--box) no-repeat border-box}
+.badge,.ideas,.beats figure,.tag,.cta{position:relative}
+.player{--box:32px}.cta{--box:36px;--bl:#5ce11580}.uses div{--box:26px}.ideas{--box:26px}
+.scope{--box:26px}.beats figure{--box:24px}.beats .scope{--box:18px}
+.badge{--box:10px;--bl:#5ce11580}.tag{--box:8px}.tag.c{--bl:#5ce11599}.tag.b{--bl:#f0a94b99}
+/* square while playing, so no player control is cut off */
+.player.on{clip-path:none!important}.player.on::after{display:none}
+.claude div{position:relative;--box:22px}
+/* the timeline is one shape in two parts: the wave takes the top cut, the acts take the bottom one */
+.wave,.acts{border-radius:0;--box:22px;position:relative}
+.wave{clip-path:polygon(0 0,calc(100% - var(--box)) 0,100% var(--box),100% 100%,0 100%)}
+.acts{clip-path:polygon(0 0,100% 0,100% 100%,var(--box) 100%,0 calc(100% - var(--box)))}
+.wave::after,.acts::after{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none}
+.wave::after{background:linear-gradient(45deg,#0000 calc(50% - var(--bw,1px)),var(--bl,#ffffff30) 0) right top/var(--box) var(--box) no-repeat}
+.acts::after{background:linear-gradient(225deg,#0000 calc(50% - var(--bw,1px)),var(--bl,#ffffff30) 0) left bottom/var(--box) var(--box) no-repeat}
+@media(max-width:740px){.player,.cta{--box:22px}.scope{--box:18px}.beats .scope{--box:14px}.beats figure{--box:20px}}
+@media(forced-colors:active){.badge,.player,.ideas,.scope,.beats figure,.tag,.uses div,.cta,.claude div{clip-path:none!important}}
 </style>
 </head>
 <body>
@@ -183,13 +281,24 @@ footer a:hover{color:var(--lime2)}
 
 <nav class="top" aria-label="Primary">
 <a href="/" aria-label="nustart. home"><svg class="logo" viewBox="0 0 318.68 54.95" role="img" aria-label="nustart."><use href="#nustart-logo"/></svg></a>
-<ul>
-<li><a href="#story">Story</a></li>
-<li><a href="#structure">Structure</a></li>
-<li><a href="#process">Process</a></li>
-<li><a href="#craft">Craft</a></li>
-</ul>
-<a class="btn" href="/#contacto">Start a film ↗</a>
+<div id="menu">
+<button type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><span aria-hidden="true">Menu</span><span aria-hidden="true">Close</span></button>
+<div id="menu-panel">
+<div class="big">
+<a style="--i:0" href="/#proceso" data-seccion="proceso">How it works</a>
+<a style="--i:1" href="/#servicios" data-seccion="servicios">Services</a>
+<a style="--i:2" href="/#proyectos" data-seccion="proyectos">Projects</a>
+<a style="--i:3" href="/#pilares" data-seccion="pilares">Build a brief</a>
+<a style="--i:4" href="/#contacto" data-seccion="contacto">Contact</a>
+</div>
+<div class="small">
+<a style="--i:5" href="/in-this-twilight/" aria-current="page">In This Twilight</a>
+<a style="--i:6" href="/going-forth-by-day/">Going Forth By Day</a>
+<a style="--i:7" href="https://www.linkedin.com/in/raymond-velez-96aa4a172/" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a style="--i:8" href="mailto:hello@nustart.ai">Email</a>
+</div>
+</div>
+</div>
 </nav>
 
 <main>
@@ -204,7 +313,7 @@ footer a:hover{color:var(--lime2)}
 </div>
 
 <div class="player" id="player">
-<button type="button" id="play" aria-label="Play the In This Twilight trailer"><span>Watch the trailer · 1:44</span></button>
+<button type="button" id="play" aria-label="Play the In This Twilight trailer"><span class="glow"><span class="glow-in"><span class="glow-label">Watch the trailer · 1:44</span><span class="glow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span></button>
 <img src="/assets/img/twilight/poster-balloon.webp" alt="A giant saucer hangs over a hot-air balloon as the sun sets behind a valley town" width="1920" height="804" fetchpriority="high">
 </div>
 
@@ -409,6 +518,18 @@ footer a:hover{color:var(--lime2)}
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
   document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
 
+})();
+</script>
+<script>
+/* site menu */
+(function(){
+	var m=document.getElementById('menu'),b=m.querySelector('button'),p=document.getElementById('menu-panel');
+	function set(open){m.classList.toggle('open',open);b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Close menu':'Open menu')}
+	b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+	p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+	document.addEventListener('pointerdown',function(e){if(!m.contains(e.target))set(false)});
+	document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
+	m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))set(false)});
 })();
 </script>
 </body>
