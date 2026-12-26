@@ -1956,6 +1956,10 @@ nav#nav{display:flex;justify-content:space-between}
 .proj-side{position:relative;isolation:isolate}
 .proj-side::before{content:"";position:absolute;inset:-50px -50px 20px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--halo,#5ce1152e),transparent)}
 .proj-side:has(.proj-cine){--halo:#f0a94b33}.proj-side:has(.proj-game){--halo:#19c9c033}
+/* motion project: the preview plays while on screen */
+.proj-cine.proj-motion{box-shadow:0 40px 90px -30px #000,0 0 120px -40px #c96aff88}.proj-motion video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+.proj-motion .proj-play{place-items:end start;padding:24px}.proj-side:has(.proj-motion){--halo:#c96aff33}.proj-violet i{background:#c96aff;box-shadow:0 0 8px #c96aff}
+#servicios h3 a{color:inherit;text-decoration:none;pointer-events:auto}#servicios h3 a::after{content:"";position:absolute;inset:-100vh -100vw;z-index:4}#servicios .servicio:has(h3 a:focus-visible){outline:0;box-shadow:inset 0 0 0 3px #a1ff76}
 .proj-cine:focus-visible{outline:0}.proj-cine:focus-visible::after{--bl:#a1ff76;--bw:3px;box-shadow:inset 0 0 0 4px #a1ff76}
 /* folder cards: the thick frame follows the cut */
 /* px, not --u: on the card itself --u measures the window, not the card */
@@ -1998,7 +2002,8 @@ nav#nav{display:flex;justify-content:space-between}
 <div class="small">
 <a style="--i:5" href="/in-this-twilight/">In This Twilight</a>
 <a style="--i:6" href="/going-forth-by-day/">Going Forth By Day</a>
-<a style="--i:7" href="https://www.linkedin.com/in/raymond-velez-96aa4a172/" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a style="--i:7" href="/motion/">Motion</a>
+<a style="--i:8" href="https://www.linkedin.com/in/raymond-velez-96aa4a172/" target="_blank" rel="noopener">LinkedIn ↗</a>
 </div>
 </div>
 </div>
@@ -2129,7 +2134,7 @@ nav#nav{display:flex;justify-content:space-between}
 				<article class="servicio aparecer">
 					<div class="still-art" aria-hidden="true"><span>05</span><i style="background-position:0% 100%"></i></div>
 					<div class="cuerpo">
-						<div class="titulo"><h3>Motion, video &amp; 3D</h3><span class="flecha" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></div>
+						<div class="titulo"><h3><a href="/motion/">Motion, video &amp; 3D</a></h3><span class="flecha" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4"/></svg></span></div>
 						<p>AI video, 3D and animation that make a brand feel alive: launch films, product reels, animated marks and scenes like the one behind this page.</p>
 						<span class="tag">Video · 3D · animation</span>
 						<ul class="chips"><li>Launch film</li><li>Product reels</li><li>3D scenes</li><li>Logo animation</li></ul>
@@ -2153,7 +2158,7 @@ nav#nav{display:flex;justify-content:space-between}
 <div class="proj-head"><span class="proj-badge"><i aria-hidden="true"></i>Recent projects</span></div>
 <div class="proj-wrap">
 <div class="proj-copy">
-<span class="proj-idx"><b>01</b> / 03 · Product</span>
+<span class="proj-idx"><b>01</b> / 04 · Product</span>
 <h2 id="proj-title">A one-shot HTML library for humans and agents.</h2>
 <p>InstaLanding.ai collects premium landing pages, product concepts, games and motion studies. Each one is a single HTML file you can copy, remix and ship. I designed it, built it and keep it growing.</p>
 <dl class="proj-stats"><div><dt>100+</dt><dd>One-shot pages</dd></div><div><dt>1</dt><dd>File each</dd></div><div><dt>0</dt><dd>Dependencies</dd></div><div><dt>MIT</dt><dd>Free to remix</dd></div></dl>
@@ -2168,7 +2173,7 @@ nav#nav{display:flex;justify-content:space-between}
 </div>
 <div class="proj-wrap proj-flip">
 <div class="proj-copy">
-<span class="proj-idx"><b>02</b> / 03 · Cinematic film</span>
+<span class="proj-idx"><b>02</b> / 04 · Cinematic film</span>
 <h3 class="proj-title">A found-footage trailer, made by one person.</h3>
 <p>In This Twilight is a 1:44 trailer about the end of an ordinary world, told through camcorder clips from Southern Washington and cut to a gospel choir. The craft were built in Blender; Claude measured the song and planned every cut to the beat.</p>
 <dl class="proj-stats proj-three"><div><dt>1</dt><dd>Creator. A studio-grade trailer, no film crew</dd></div><div><dt>43</dt><dd>Shots, one cinematic look start to finish</dd></div><div><dt>±90ms</dt><dd>Every cut locked to the music</dd></div></dl>
@@ -2178,12 +2183,18 @@ nav#nav{display:flex;justify-content:space-between}
 <div class="proj-cta"><span class="proj-live proj-amber"><i aria-hidden="true"></i>Case study · Blender + Claude</span><a href="/in-this-twilight/">See how it was made <span aria-hidden="true">↗</span></a></div>
 </div>
 </div>
-<div class="proj-wrap"><div class="proj-copy"><span class="proj-idx"><b>03</b> / 03 · Playable game</span>
+<div class="proj-wrap"><div class="proj-copy"><span class="proj-idx"><b>03</b> / 04 · Playable game</span>
 <h3 class="proj-title">A one-minute game that opens like a web page.</h3>
 <p>In Going Forth By Day you fly a ship with a human face through the twelve hours of the night and out into the sunrise. The model, music and code all fit in one HTML file.</p>
 <dl class="proj-stats proj-three"><div><dt>12</dt><dd>Gates, from sunset to sunrise</dd></div><div><dt>4 MB</dt><dd>The whole game, in one file</dd></div><div><dt>0</dt><dd>Installs, accounts or app stores</dd></div></dl></div>
 <div class="proj-side"><a class="proj-cine proj-game" href="/going-forth-by-day/" aria-label="Going Forth By Day: play the game"><img src="/assets/img/forth/title.webp" alt="The game’s title screen" width="1600" height="900" loading="lazy" decoding="async"><span class="proj-play" aria-hidden="true"><span>Play the game</span></span></a>
-<div class="proj-cta"><span class="proj-live"><i aria-hidden="true"></i>Playable · In your browser</span><a href="/going-forth-by-day/#process">See how it was made <span aria-hidden="true">↗</span></a></div></div></div></section>
+<div class="proj-cta"><span class="proj-live"><i aria-hidden="true"></i>Playable · In your browser</span><a href="/going-forth-by-day/#process">See how it was made <span aria-hidden="true">↗</span></a></div></div></div>
+<div class="proj-wrap proj-flip"><div class="proj-copy"><span class="proj-idx"><b>04</b> / 04 · Motion</span>
+<h3 class="proj-title">Logos, interfaces and films that move.</h3>
+<p>A showreel and three motion pieces: words that react to a sheet of glass, a rock that blooms in ten seconds, and a film for software that builds itself.</p>
+<dl class="proj-stats proj-three"><div><dt>1:12</dt><dd>Showreel, with sound</dd></div><div><dt>3</dt><dd>Pieces to watch</dd></div><div><dt>1</dt><dd>Designer and animator</dd></div></dl></div>
+<div class="proj-side"><a class="proj-cine proj-motion" href="/motion/" aria-label="Motion: watch the showreel"><video id="reelLoop" src="/assets/video/motion/reel-loop.mp4" poster="/assets/img/motion/reel.webp" muted loop playsinline preload="none" width="1280" height="720" aria-hidden="true"></video><span class="proj-play" aria-hidden="true"><span>Watch the reel</span></span></a>
+<div class="proj-cta"><span class="proj-live proj-violet"><i aria-hidden="true"></i>Motion · 3D · Interface</span><a href="/motion/">See the motion work <span aria-hidden="true">↗</span></a></div></div></div></section>
 
 	<!-- PILLARS -->
 	<section id="pilares" data-section="pillars" style="--accent:92 225 21">
@@ -2378,6 +2389,14 @@ nav#nav{display:flex;justify-content:space-between}
 	ajustarMarca();
 	window.addEventListener('resize', ajustarMarca);
 	if(document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarMarca);
+
+	/* motion project preview: plays on screen, follows the hero's pause button and the reduced motion setting */
+	(function(){
+		var v = document.getElementById('reelLoop'), b = document.getElementById('motion'), on = false, stop = matchMedia('(prefers-reduced-motion:reduce)').matches;
+		function sync(){ if(on && !stop) v.play().catch(function(){}); else v.pause(); }
+		new IntersectionObserver(function(e){ on = e[e.length - 1].isIntersecting; sync(); }, {threshold:.15}).observe(v);
+		if(b) b.addEventListener('click', function(){ setTimeout(function(){ stop = b.textContent.indexOf('Play') > -1; sync(); }, 0); });
+	})();
 
 	/* service cards: the edge lights up where the cursor is */
 	document.querySelectorAll('.servicio').forEach(function(c){
