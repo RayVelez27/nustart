@@ -3,7 +3,7 @@
 //
 // Netlify environment variables (Site configuration → Environment variables):
 //   RESEND_API_KEY  required  Resend API key. Never commit it.
-//   NOTIFY_TO       optional  Where notifications go (default hello@nustart.ai; comma-separate for several)
+//   NOTIFY_TO       required  Inbox that gets the notifications (comma-separate for several)
 //   RESEND_FROM     optional  Sender; its domain must be verified in Resend
 //                             (default "nustart. forms <forms@nustart.ai>")
 
@@ -23,6 +23,12 @@ export const handler = async (event) => {
   if (!key) {
     console.error("RESEND_API_KEY is not set; skipping notification.");
     return { statusCode: 200, body: "No Resend key configured" };
+  }
+
+  const to = (process.env.NOTIFY_TO || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!to.length) {
+    console.error("NOTIFY_TO is not set; skipping notification. The submission is still saved in Netlify Forms.");
+    return { statusCode: 200, body: "No recipient configured" };
   }
 
   let payload;
@@ -60,7 +66,7 @@ export const handler = async (event) => {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.RESEND_FROM || "nustart. forms <forms@nustart.ai>",
-      to: (process.env.NOTIFY_TO || "hello@nustart.ai").split(",").map((s) => s.trim()).filter(Boolean),
+      to,
       subject: `New start: ${who}`,
       html,
       text,

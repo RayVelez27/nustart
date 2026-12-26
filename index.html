@@ -44,7 +44,6 @@
   "logo": "https://nustart.ai/icon-512.png",
   "image": "https://nustart.ai/og-image.png",
   "description": "nustart is a one-person rebranding studio by Ray Velez, bringing AI-assisted strategy, visual identity, web design and motion together.",
-  "email": "hello@nustart.ai",
   "founder": { "@type": "Person", "name": "Ray Velez", "sameAs": ["https://www.linkedin.com/in/raymond-velez-96aa4a172/"] },
   "address": { "@type": "PostalAddress", "addressLocality": "Pasco", "addressRegion": "WA", "addressCountry": "US" },
   "areaServed": "Worldwide"
@@ -2000,7 +1999,6 @@ nav#nav{display:flex;justify-content:space-between}
 <a style="--i:5" href="/in-this-twilight/">In This Twilight</a>
 <a style="--i:6" href="/going-forth-by-day/">Going Forth By Day</a>
 <a style="--i:7" href="https://www.linkedin.com/in/raymond-velez-96aa4a172/" target="_blank" rel="noopener">LinkedIn ↗</a>
-<a style="--i:8" href="mailto:hello@nustart.ai">Email</a>
 </div>
 </div>
 </div>
@@ -2263,7 +2261,7 @@ nav#nav{display:flex;justify-content:space-between}
 					<h4>Contact</h4>
 					<ul class="lista-contacto">
 						<li><b>Founder</b>Ray Velez</li>
-						<li><b>Email</b>hello@nustart.ai</li>
+						<li><b>LinkedIn</b><a style="font-size:inherit" href="https://www.linkedin.com/in/raymond-velez-96aa4a172/" target="_blank" rel="noopener">Ray Velez ↗</a></li>
 						<li><b>Web</b>nustart.ai</li>
 					</ul>
 				</div>
@@ -2418,12 +2416,12 @@ nav#nav{display:flex;justify-content:space-between}
 			}).then(function(r){
 				if(!r.ok) throw new Error(r.status);
 				f.reset(); decir('Thanks, it’s in. Ray will reply within one business day.');
-			}).catch(function(){ decir('That didn’t send. Try again, or write to hello@nustart.ai.', true); })
+			}).catch(function(){ decir('That didn’t send. Try again, or message Ray on LinkedIn.', true); })
 			.then(function(){ boton.disabled = false; });
 		});
 	})();
 
-	/* intake form: posts to Netlify Forms; falls back to a pre-filled email if that fails */
+	/* intake form: posts to Netlify Forms; if that fails, keeps what was typed and points to LinkedIn */
 	var form = document.getElementById('formulario');
 	form.addEventListener('submit', function(e){
 		e.preventDefault();
@@ -2436,7 +2434,6 @@ nav#nav{display:flex;justify-content:space-between}
 			if(!valido) ok = false;
 		});
 		if(!ok){ form.querySelector('[aria-invalid="true"]').focus(); return; }
-		function v(id){ return document.getElementById(id).value.trim(); }
 		var boton = form.querySelector('.enviar'), aviso = document.getElementById('confirmado');
 		boton.disabled = true; boton.setAttribute('aria-busy', 'true');
 		fetch('/', {
@@ -2449,11 +2446,8 @@ nav#nav{display:flex;justify-content:space-between}
 			aviso.style.display = 'block';
 			form.reset();
 		}).catch(function(){
-			var cuerpo = 'Name: ' + v('fNombre') + (v('fOrg') ? '\nCompany: ' + v('fOrg') : '') + '\nEmail: ' + v('fCorreo') + '\n\n' + v('fMsg');
-			var asunto = 'New start: ' + (v('fOrg') || v('fNombre'));
-			aviso.textContent = 'Couldn’t send from here, so your email app should open with this filled in. If it doesn’t, write to hello@nustart.ai.';
+			aviso.innerHTML = 'That didn’t send. Your message is still here, so try again, or <a href="https://www.linkedin.com/in/raymond-velez-96aa4a172/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">message Ray on LinkedIn</a>.';
 			aviso.style.display = 'block';
-			window.location.href = 'mailto:hello@nustart.ai?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
 		}).then(function(){ boton.disabled = false; boton.removeAttribute('aria-busy'); });
 	});
 })();
